@@ -98,8 +98,8 @@
 -->
 <FILE Name="&cache;/DrivePlacement.page"><URL>&src;/DrivePlacement.page</URL><MD5>2de530a99ad249de2f08cbfaf7271c0e</MD5></FILE>
 <FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46775b62e43f6195654204c55cee8c1e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>066496a992451aee81dea8b5b4d0ea87</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>10c8ec3f045038e56e8e2754c877a4e2</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>f7604031b13c7084d22071d8be70fdf0</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>0e63b09c2d8a0bef9224a4bd4a89e33a</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>50b08459604492e7767875f9f4912da4</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>7353fec7e6020b98320c88e05168cd9f</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>05a8a86a7fd0a76a873544b97d563fa2</MD5></FILE>
