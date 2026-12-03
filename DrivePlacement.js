@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
         pdfBtn.className = 'dp-btn dp-btn-secondary';
         pdfBtn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:6px;" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print';
         controlsDiv.insertBefore(pdfBtn, toggleBtn);
-        pdfBtn.addEventListener('click', exportPdf);
+        pdfBtn.addEventListener('click', openPrintModal);
 
         viewControl.addEventListener('change', (e) => {
             if (!e.target || e.target.name !== 'dp-view') return;
@@ -686,7 +686,61 @@ document.addEventListener("DOMContentLoaded", () => {
         // ---- Export a clean, print-ready REPORT (Save as PDF) ----
         // Not a clone of the UI: a grouped inventory report, sans-serif, letter/A4 sized,
         // color used only for hierarchy (title bar, section headers, category dots, red issues).
-        function exportPdf() {
+        // ---- Print options: orientation, paper, fit-to-one-page (remembered per browser) ----
+        function loadPrintPrefs() {
+            let p = {};
+            try { p = JSON.parse(localStorage.getItem('dp-print-prefs') || '{}') || {}; } catch (e) {}
+            return { orient: p.orient || 'auto', paper: p.paper || 'letter', fit: p.fit !== false };
+        }
+        function openPrintModal() {
+            const existing = document.getElementById('dp-print-modal');
+            if (existing) existing.remove();
+            const p = loadPrintPrefs();
+            const opt = (name, val, label, cur) =>
+                `<label class="dp-pr-opt"><input type="radio" name="${name}" value="${val}"${cur === val ? ' checked' : ''}> ${label}</label>`;
+            const overlay = document.createElement('div');
+            overlay.id = 'dp-print-modal';
+            overlay.className = 'dp-modal-overlay';
+            overlay.innerHTML = `
+                <div class="dp-modal dp-print-modal">
+                    <div class="dp-modal-head">
+                        <h3>Print</h3>
+                        <button type="button" class="dp-modal-x" title="Close">&times;</button>
+                    </div>
+                    <p class="dp-modal-note">Pick the same paper size in the print dialog. With <b>Fit to one page</b> on, the report is scaled to fit one sheet, whatever printer or browser you use.</p>
+                    <div class="dp-pr-row"><span class="dp-pr-lbl">Orientation</span><div class="dp-pr-seg">
+                        ${opt('dp-pr-orient', 'auto', 'Auto', p.orient)}${opt('dp-pr-orient', 'portrait', 'Portrait', p.orient)}${opt('dp-pr-orient', 'landscape', 'Landscape', p.orient)}
+                    </div></div>
+                    <div class="dp-pr-row"><span class="dp-pr-lbl">Paper</span><div class="dp-pr-seg">
+                        ${opt('dp-pr-paper', 'letter', 'Letter', p.paper)}${opt('dp-pr-paper', 'a4', 'A4', p.paper)}
+                    </div></div>
+                    <div class="dp-pr-row"><span class="dp-pr-lbl">Scaling</span>
+                        <label class="dp-pr-check"><input type="checkbox" class="dp-pr-fit"${p.fit ? ' checked' : ''}> Fit to one page</label>
+                    </div>
+                    <div class="dp-modal-foot">
+                        <button type="button" class="dp-btn dp-btn-secondary dp-cat-cancel">Cancel</button>
+                        <button type="button" class="dp-btn dp-btn-primary dp-cat-apply">Print</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(overlay);
+            const close = () => overlay.remove();
+            overlay.querySelector('.dp-modal-x').addEventListener('click', close);
+            overlay.querySelector('.dp-cat-cancel').addEventListener('click', close);
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+            overlay.querySelector('.dp-cat-apply').addEventListener('click', () => {
+                const prefs = {
+                    orient: (overlay.querySelector('input[name="dp-pr-orient"]:checked') || {}).value || 'auto',
+                    paper: (overlay.querySelector('input[name="dp-pr-paper"]:checked') || {}).value || 'letter',
+                    fit: overlay.querySelector('.dp-pr-fit').checked
+                };
+                try { localStorage.setItem('dp-print-prefs', JSON.stringify(prefs)); } catch (e) {}
+                close();
+                exportPdf(prefs);
+            });
+        }
+
+        function exportPdf(prefs) {
+            prefs = prefs || loadPrintPrefs();
             const CAT_DOT = { array: '#22c55e', parity: '#8b5cf6', pool: '#f59e0b', unassigned: '#9ca3af', flash: '#0ea5e9' };
             const CAT_NAME = { array: 'Data', parity: 'Parity', pool: 'Pool', unassigned: 'UD', flash: 'Flash' };
             const ISSUE = '#dc2626';
@@ -737,14 +791,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     rows + '</section>');
             });
 
-            const orient = sections.length >= 3 ? 'landscape' : 'portrait';
+            const orient = prefs.orient === 'portrait' || prefs.orient === 'landscape'
+                ? prefs.orient : (sections.length >= 3 ? 'landscape' : 'portrait');
+            // Printable area in CSS px (96/in): paper minus 10mm margins each side.
+            const MM = 96 / 25.4, MARGIN = 10;
+            const paperMM = prefs.paper === 'a4' ? [210, 297] : [215.9, 279.4];
+            const [pw, ph] = orient === 'landscape' ? [paperMM[1], paperMM[0]] : paperMM;
+            const areaW = Math.floor((pw - 2 * MARGIN) * MM * 0.97);   // small safety slack for
+            const areaH = Math.floor((ph - 2 * MARGIN) * MM * 0.95);   // printer/browser rounding
             const when = new Date().toLocaleString();
             const legend = Object.keys(CAT_DOT).map(k =>
                 '<span class="lg"><span class="lg-dot" style="background:' + CAT_DOT[k] + '"></span>' + CAT_NAME[k] + '</span>').join('') +
                 '<span class="lg"><span class="lg-dot" style="background:' + ISSUE + '"></span>Issue</span>';
 
             const css =
-                '@page { size: ' + orient + '; margin: 12mm; }' +
+                '@page { size: ' + (prefs.paper === 'a4' ? 'A4' : 'letter') + ' ' + orient + '; margin: ' + MARGIN + 'mm; }' +
+                '#fit { transform-origin: 0 0; }' +
+                (prefs.fit ? '#page { width:' + areaW + 'px; height:' + areaH + 'px; overflow:hidden; }' +
+                             '.rpt-sec, .rpt-drive { break-inside:auto; }' : '') +
                 '* { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }' +
                 'html,body { margin:0; background:#fff; color:#111827; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:10pt; }' +
                 '.rpt-head { display:flex; justify-content:space-between; align-items:center; background:#1f2937; color:#fff; padding:11px 16px; border-radius:6px; }' +
@@ -769,18 +833,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 '.rpt-foot { margin-top:12px; font-size:8pt; color:#9ca3af; text-align:right; }';
 
             const html = '<!doctype html><html><head><meta charset="utf-8"><title>Drive Placement Report</title>' +
-                '<style>' + css + '</style></head><body>' +
+                '<style>' + css + '</style></head><body><div id="page"><div id="fit">' +
                 '<div class="rpt-head"><h1>Drive Placement Map</h1><span class="when">' + esc(when) + '</span></div>' +
                 '<div class="rpt-legend">' + legend + '</div>' +
                 '<div class="rpt-grid">' + sections.join('') + '</div>' +
                 '<div class="rpt-foot">' + totalDrives + ' drives across ' + sections.length + ' location' + (sections.length === 1 ? '' : 's') + ' · Drive Placement</div>' +
-                '</body></html>';
+                '</div></div></body></html>';
 
             const w = window.open('', '_blank');
             if (!w) { alert('Please allow pop-ups for this page to export the PDF.'); return; }
             w.document.write(html);
             w.document.close();
-            const go = () => setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 300);
+            // Fit to one page: lay the report out at width areaW/s and scale it by s, finding the
+            // largest s (<=1) whose scaled height fits the page. A narrower s gives a wider layout
+            // (more columns side by side), so it uses the sheet well in either orientation.
+            const fitPage = () => {
+                if (!prefs.fit) return;
+                const box = w.document.getElementById('fit');
+                if (!box) return;
+                const fits = s => { box.style.width = (areaW / s) + 'px'; return box.scrollHeight * s <= areaH; };
+                let s = 1;
+                if (!fits(1)) {
+                    let lo = 0.1, hi = 1;
+                    for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+                    s = lo;
+                }
+                box.style.width = (areaW / s) + 'px';
+                box.style.transform = 'scale(' + s + ')';
+            };
+            const go = () => setTimeout(() => { try { fitPage(); w.focus(); w.print(); } catch (e) {} }, 300);
             if (w.document.readyState === 'complete') go();
             else w.addEventListener('load', go);
         }

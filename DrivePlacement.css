@@ -1051,3 +1051,56 @@
         text-overflow: ellipsis;
     }
 }
+
+/* ===== Deck Style (shared look with Plugin Deck, Script Deck, Black Box, Backup Check) — page frame only; columns & drive cards untouched ===== */
+.dp-wrapper{background:#ececec;padding:12px 20px 36px;border-radius:0;box-sizing:border-box;max-width:100%;color:#1d1d1d;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+.dp-header.glass-panel{background:#e5e5e5;border:1px solid #b4b4b4;border-radius:6px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 14px;margin-bottom:12px;align-items:center;gap:14px;flex-wrap:wrap}
+.dp-title-wrap{margin-left:0;gap:12px}
+.dp-case-img{height:38px}
+.dp-title{font-size:20px;font-weight:700;color:#1d1d1d;line-height:1.2}
+.dp-subtitle{font-size:12px;color:#5f5f5f;margin-top:1px}
+.dp-controls{align-items:center;gap:8px;flex-wrap:wrap}
+.dp-controls .dp-btn{height:32px;padding:0 13px;margin:0;border-radius:7px;font-size:13px;font-weight:600;line-height:30px;box-shadow:none;background:#fff;color:#1d1d1d;border:1px solid #b4b4b4;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s,border-color .12s}
+.dp-controls .dp-btn:hover{background:#f4f4f4;border-color:#9a9a9a}
+.dp-controls .dp-btn-primary,.dp-controls .dp-btn-success{background:#d45e0b;border-color:#d45e0b;color:#fff}
+.dp-controls .dp-btn-primary:hover,.dp-controls .dp-btn-success:hover{background:#b04c06;border-color:#b04c06}
+.dp-controls .dp-btn svg{margin-right:0!important}
+.dp-dash-toggle{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #b4b4b4;border-radius:7px;background:#fff;font-size:13px;color:#444;cursor:pointer;white-space:nowrap}
+.dp-dash-toggle input{margin:0;accent-color:#d45e0b}
+.dp-viewmode{align-self:center;height:auto;margin:0;padding:5px 6px;gap:6px;background:#f6f6f6;border:1px solid #b4b4b4;border-radius:8px;box-shadow:none;overflow:visible}
+.dp-vm-opt{height:22px;padding:0 8px;border:1px solid transparent;border-radius:6px;font-size:12.5px;color:#444}
+.dp-vm-opt:hover{background:#ececec}
+.dp-vm-opt:has(input:checked){background:#fdf0d8;border-color:#f0cf96;color:#8a4b06;font-weight:600;box-shadow:none}
+
+.dp-dark .dp-wrapper{background:#1e1e1e;color:#e6e6e6}
+.dp-dark .dp-header.glass-panel{background:#272727;border-color:#4a4a4a}
+.dp-dark .dp-title{color:#ececec}
+.dp-dark .dp-subtitle{color:#a3a3a3}
+.dp-dark .dp-controls .dp-btn,.dp-dark .dp-dash-toggle{background:#2b2b2b;border-color:#4a4a4a;color:#e6e6e6}
+.dp-dark .dp-controls .dp-btn:hover{background:#333;border-color:#5a5a5a}
+.dp-dark .dp-controls .dp-btn-primary,.dp-dark .dp-controls .dp-btn-success{background:#e2701c;border-color:#e2701c;color:#fff}
+.dp-dark .dp-controls .dp-btn-primary:hover,.dp-dark .dp-controls .dp-btn-success:hover{background:#c85f12;border-color:#c85f12}
+.dp-dark .dp-viewmode{background:#2e2e2e;border-color:#4a4a4a}
+.dp-dark .dp-vm-opt{color:#c8c8c8;border-right-color:transparent}
+.dp-dark .dp-vm-opt:hover{background:#363636}
+.dp-dark .dp-vm-opt:has(input:checked){background:#3a2a1a;border-color:#7a4a1c;color:#f3b77a;box-shadow:none}
+/* Print options dialog */
+.dp-print-modal{max-width:440px}
+.dp-pr-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.dp-pr-lbl{width:88px;font-size:13px;font-weight:600;color:#444}
+.dp-pr-seg{display:inline-flex;gap:6px;padding:5px 6px;background:#f6f6f6;border:1px solid #b4b4b4;border-radius:8px}
+.dp-pr-opt{display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid transparent;border-radius:6px;font-size:12.5px;color:#444;cursor:pointer;user-select:none}
+.dp-pr-opt:hover{background:#ececec}
+.dp-pr-opt input{display:none}
+.dp-pr-opt:has(input:checked){background:#fdf0d8;border-color:#f0cf96;color:#8a4b06;font-weight:600}
+.dp-pr-check{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#1d1d1d;cursor:pointer}
+.dp-pr-check input{margin:0;accent-color:#d45e0b}
+.dp-print-modal .dp-modal-foot .dp-cat-apply{background:#d45e0b;border-color:#d45e0b}
+.dp-print-modal .dp-modal-foot .dp-cat-apply:hover{background:#b04c06;border-color:#b04c06}
+.dp-dark .dp-pr-lbl{color:#c8c8c8}
+.dp-dark .dp-pr-seg{background:#2e2e2e;border-color:#4a4a4a}
+.dp-dark .dp-pr-opt{color:#c8c8c8}
+.dp-dark .dp-pr-opt:hover{background:#363636}
+.dp-dark .dp-pr-opt:has(input:checked){background:#3a2a1a;border-color:#7a4a1c;color:#f3b77a}
+.dp-dark .dp-pr-check{color:#e6e6e6}
+/* ===== END Deck Style ===== */

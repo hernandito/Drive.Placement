@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "driveplacement">
 <!ENTITY author "hernandito">
-<!ENTITY version "2026.11.21a">
+<!ENTITY version "2026.12.03">
 <!ENTITY github "hernandito/Drive.Placement">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&github;/main/&name;.plg">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&name;">
@@ -18,6 +18,10 @@
         min="6.12.0">
 
 <CHANGES>
+###2026.12.03
+- New look, shared with Plugin Deck, Script Deck, Black Box and Backup Check: a grey header bar, compact buttons in the family orange, and the view selector as a filter row. Drive cards and columns are unchanged.
+- Print now opens a small dialog: choose Portrait, Landscape or Auto, Letter or A4 paper, and "Fit to one page", which scales the report to a single sheet whatever printer or browser you use. Your choices are remembered.
+
 ###2026.11.21a
 - Dashboard tile: the tile title now uses the native GUI header style (matches the built-in tiles), with a disk icon, the drive summary as a subtitle, and a gear link to the full page.
 - Shorter, cleaner plugin description.
