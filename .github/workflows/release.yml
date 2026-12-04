@@ -9,6 +9,8 @@ name: release
 #   3. Commits the .plg back to main when an MD5 changed ([skip ci], so this doesn't loop).
 #      -> After a push, pull once in GitHub Desktop before your next push.
 #   4. Creates and pushes the version tag, because the .plg downloads its files from that tag.
+#   5. Creates (or updates) the GitHub Release for that tag: notes = the ###<version> block,
+#      assets = the .plg plus a .txz of the files it installs and that archive's .md5.
 #
 # One-time repo setting: Settings > Actions > General > Workflow permissions > "Read and write permissions".
 
@@ -92,3 +94,32 @@ jobs:
           git tag -f "$VERSION"
           git push -f origin "refs/tags/$VERSION"
           echo "### Released $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: GitHub Release (notes, .plg, .txz, .md5)
+        env:
+          VERSION: ${{ steps.plg.outputs.version }}
+          PLG: ${{ steps.plg.outputs.plg }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NAME="$(sed -n 's/.*<!ENTITY name *"\([^"]*\)".*/\1/p' "$PLG")"; OUT="$RUNNER_TEMP/release"; TXZ="$NAME-$VERSION.txz"
+          rm -rf "$OUT"; mkdir -p "$OUT/$NAME"
+          # Notes = this version's ###<version> block in <CHANGES>, heading and blank edges dropped.
+          awk -v v="$VERSION" '{sub(/\r$/,"")} /^<\/CHANGES>/{exit}
+            /^###/{if(f)exit; s=$0; sub(/^###[ \t]*/,"",s); sub(/[ \t\r].*/,"",s); f=(s==v); next}
+            f&&!NF{b=b"\n"; next} f{if(n++)printf "%s",b; b=""; print}' "$PLG" |
+            sed -e 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g' > "$OUT/notes.md"
+          [ -s "$OUT/notes.md" ] || { echo "::error::no ###$VERSION notes"; exit 1; }
+          # Files = exactly what the .plg downloads, under the names it installs them as.
+          sed -n 's#.*<FILE Name="&cache;/\([^"]*\)"><URL>&src;/\([^<]*\)</URL>.*#\1 \2#p' "$PLG" |
+            while read -r dest src; do install -D -m 644 "$src" "$OUT/$NAME/${dest//&name;/$NAME}"; done
+          find "$OUT/$NAME" -type d -exec chmod 755 {} +
+          tar -C "$OUT" --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="@$(git log -1 --format=%ct)" -cf - "$NAME" | xz -9 -T1 > "$OUT/$TXZ"
+          (cd "$OUT" && md5sum "$TXZ" > "$TXZ.md5")
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" --title "$VERSION" --notes-file "$OUT/notes.md"
+          else
+            gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$VERSION" --notes-file "$OUT/notes.md"
+          fi
+          gh release upload "$VERSION" --repo "$GITHUB_REPOSITORY" --clobber "$PLG" "$OUT/$TXZ" "$OUT/$TXZ.md5"
