@@ -284,6 +284,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 partsHtml = `<div class="dp-parts">${rows}</div>`;
             }
 
+            // --- SMR badge: only from the drive database family or the sourced model list (server side, dp_smr) ---
+            const smrHtml = drive.smr ? smrBadgeHtml(drive.smr) : "";
+
             const notesText = card.dataset.notes || "";
             
             // Constructs the tooltip icon (used in compact mode)
@@ -309,12 +312,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="dp-ultra-name">${esc(displayName)}</span>
                     <span class="dp-ultra-sep">-</span>
                     <span class="dp-ultra-size">${esc(drive.size || "")}</span>
+                    ${smrHtml}
                     <span class="dp-ultra-serial" title="${esc(serialTitle)}">${esc(last4.toUpperCase())}</span>
                     <div class="dp-badge ${badgeClass}" title="${badgeTitle}">${esc(typeLabel)}</div>
                 </div>
                 <div class="dp-head-row">
                     <span class="dp-drive-name">${esc(displayName)}</span>
                     ${tempHtml}
+                    ${smrHtml}
                     <div class="dp-badge-container">
                         ${notesIconHtml}
                         <div class="dp-badge ${badgeClass}" title="${badgeTitle}">${esc(typeLabel)}</div>
@@ -391,6 +396,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                 });
             }
+        }
+
+        function smrBadgeHtml(smr) {
+            const how = [];
+            if ((smr.signals || []).includes('family')) how.push(`the smartmontools drive database names its family "${smr.family}"`);
+            if ((smr.signals || []).includes('list')) how.push(`model ${smr.model} (${smr.product}) is on the list from ${smr.source}` + (smr.tier === 'B' ? ' (community list, not a vendor statement)' : ''));
+            const tip = 'SMR (shingled magnetic recording): the drive rewrites overlapping tracks in the background. '
+                      + 'Long sustained writes, such as a parity build, a rebuild or a ZFS resilver, can slow down a lot once its cache is full.\n'
+                      + 'Why this drive: ' + how.join('; ') + '.' + (smr.url ? '\nSource: ' + smr.url : '');
+            const link = smr.url ? ` href="${esc(smr.url)}" target="_blank" rel="noopener noreferrer"` : ' tabindex="0"';
+            return `<a class="dp-smr"${link} title="${esc(tip)}" aria-label="${esc('SMR drive. ' + tip)}">SMR</a>`;
         }
 
         function showEditForm(card, drive) {

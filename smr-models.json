@@ -1,0 +1,292 @@
+{
+ "about": "Drive-managed SMR model numbers, each with the source that names it. Tier A = the vendor names the model; tier B = only the smartmontools drive database or the TrueNAS community list. A model matches as a whole number (WD40EFAX, not WD40EFRX); strip_prefixes are removed first.",
+ "family_marker": "SMR)",
+ "strip_prefixes": [
+  "WDC ",
+  "WDC_",
+  "TOSHIBA ",
+  "TOSHIBA_"
+ ],
+ "models": [
+  {
+   "model": "WD20EFAX",
+   "product": "WD Red 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD30EFAX",
+   "product": "WD Red 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD40EFAX",
+   "product": "WD Red 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD60EFAX",
+   "product": "WD Red 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD20EZAZ",
+   "product": "WD Blue 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD60EZAZ",
+   "product": "WD Blue 3.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD10SPZX",
+   "product": "WD Blue 2.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD20SPZX",
+   "product": "WD Blue 2.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD10SPSX",
+   "product": "WD Black 2.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD5000LPSX",
+   "product": "WD Black 2.5\"",
+   "tier": "A",
+   "source": "Western Digital, \"SMR Drives by Capacity\" (2020-07-07)",
+   "url": "https://blog.westerndigital.com/wp-content/uploads/2020/07/WD_SMR_SKUs_vDS.pdf"
+  },
+  {
+   "model": "WD30EZAZ",
+   "product": "WD Blue 3.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "WD40EZAZ",
+   "product": "WD Blue 3.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "ST2000DM005",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100805918, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918n.pdf"
+  },
+  {
+   "model": "ST3000DM007",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100805918, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918n.pdf"
+  },
+  {
+   "model": "ST4000DM004",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100805918, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918n.pdf"
+  },
+  {
+   "model": "ST6000DM003",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100805918, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918n.pdf"
+  },
+  {
+   "model": "ST8000DM004",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100805918, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918n.pdf"
+  },
+  {
+   "model": "ST1000DM014",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100817550, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100817550L.pdf"
+  },
+  {
+   "model": "ST2000DM008",
+   "product": "Seagate BarraCuda 3.5\"",
+   "tier": "A",
+   "source": "Seagate BarraCuda product manual 100817550, section 2.4 \"Recording technology SMR\"",
+   "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100817550L.pdf"
+  },
+  {
+   "model": "ST5000DM000",
+   "product": "Seagate Desktop HDD 5TB",
+   "tier": "A",
+   "source": "Blocks and Files, Seagate confirms SMR in BarraCuda, Desktop HDD and Archive drives (2020-04-15)",
+   "url": "https://blocksandfiles.com/2020/04/15/seagate-2-4-and-8tb-barracuda-and-desktop-hdd-smr/"
+  },
+  {
+   "model": "ST6000AS0002",
+   "product": "Seagate Archive v2",
+   "tier": "A",
+   "source": "Blocks and Files, Seagate confirms SMR in BarraCuda, Desktop HDD and Archive drives (2020-04-15)",
+   "url": "https://blocksandfiles.com/2020/04/15/seagate-2-4-and-8tb-barracuda-and-desktop-hdd-smr/"
+  },
+  {
+   "model": "ST8000AS0002",
+   "product": "Seagate Archive v2",
+   "tier": "A",
+   "source": "Blocks and Files, Seagate confirms SMR in BarraCuda, Desktop HDD and Archive drives (2020-04-15)",
+   "url": "https://blocksandfiles.com/2020/04/15/seagate-2-4-and-8tb-barracuda-and-desktop-hdd-smr/"
+  },
+  {
+   "model": "ST8000AS0003",
+   "product": "Seagate Archive v3 / Exos 5E8",
+   "tier": "A",
+   "source": "Blocks and Files, Seagate confirms SMR in BarraCuda, Desktop HDD and Archive drives (2020-04-15)",
+   "url": "https://blocksandfiles.com/2020/04/15/seagate-2-4-and-8tb-barracuda-and-desktop-hdd-smr/"
+  },
+  {
+   "model": "ST5000AS0011",
+   "product": "Seagate Archive",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "ST2000LM015",
+   "product": "Seagate BarraCuda 2.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "ST3000LM024",
+   "product": "Seagate BarraCuda 2.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "ST4000LM024",
+   "product": "Seagate BarraCuda 2.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "ST5000LM000",
+   "product": "Seagate BarraCuda 2.5\"",
+   "tier": "B",
+   "source": "TrueNAS Community, \"List of known SMR drives\" (2020-04-16)",
+   "url": "https://www.truenas.com/community/resources/list-of-known-smr-drives.141/"
+  },
+  {
+   "model": "HDWD240",
+   "product": "Toshiba P300",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "HDWD260",
+   "product": "Toshiba P300",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "HDWL110",
+   "product": "Toshiba L200",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "HDWL120",
+   "product": "Toshiba L200",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "DT02ABA400",
+   "product": "Toshiba DT02",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "DT02ABA600",
+   "product": "Toshiba DT02",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "MQ04ABF100",
+   "product": "Toshiba MQ04",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "MQ04ABD200",
+   "product": "Toshiba MQ04",
+   "tier": "A",
+   "source": "Toshiba, \"Use of SMR technology in Toshiba consumer hard drives\" (2020-04-30)",
+   "url": "https://www.toshiba-storage.com/about/press-center/use-of-shingled-magnetic-recording-smr-technology-in-toshiba-consumer-hard-drives/"
+  },
+  {
+   "model": "HDWT720",
+   "product": "Toshiba S300",
+   "tier": "B",
+   "source": "smartmontools drive database (drivedb.h)",
+   "url": "https://github.com/smartmontools/smartmontools/blob/main/drivedb/drivedb.h"
+  },
+  {
+   "model": "HDWT740",
+   "product": "Toshiba S300",
+   "tier": "B",
+   "source": "smartmontools drive database (drivedb.h)",
+   "url": "https://github.com/smartmontools/smartmontools/blob/main/drivedb/drivedb.h"
+  },
+  {
+   "model": "HDWT840",
+   "product": "Toshiba S300",
+   "tier": "B",
+   "source": "smartmontools drive database (drivedb.h)",
+   "url": "https://github.com/smartmontools/smartmontools/blob/main/drivedb/drivedb.h"
+  },
+  {
+   "model": "HDWT860",
+   "product": "Toshiba S300",
+   "tier": "B",
+   "source": "smartmontools drive database (drivedb.h)",
+   "url": "https://github.com/smartmontools/smartmontools/blob/main/drivedb/drivedb.h"
+  }
+ ]
+}

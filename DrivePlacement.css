@@ -970,6 +970,17 @@
 
 
 
+/* ===== SMR badge: small pill next to the temperature; the tooltip says why and links the source ===== */
+.dp-wrapper { --dps-bg: #fff7ed; --dps-fg: #9a3412; --dps-line: #fdba74; --dps-focus: #1d4ed8; }
+.dp-dark .dp-wrapper { --dps-bg: #3a2614; --dps-fg: #fdba74; --dps-line: #7c4a1e; --dps-focus: #93c5fd; }
+.dp-smr {
+    flex: 0 0 auto; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; line-height: 16px;
+    padding: 0 6px; border-radius: 4px; text-decoration: none !important; cursor: help;
+    background: var(--dps-bg); color: var(--dps-fg) !important; border: 1px solid var(--dps-line);
+}
+.dp-smr:focus-visible { outline: 2px solid var(--dps-focus); outline-offset: 1px; }
+.dp-ultra-line .dp-smr { margin-left: 4px; }
+
 /* ============================================================
    ULTRA-COMPACT view: one line per card -> Name - Size [serial] [pill]
    .ultra-mode is applied on top of .compact-mode; these rules follow the
