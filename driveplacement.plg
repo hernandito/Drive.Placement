@@ -106,16 +106,16 @@
 -->
 <FILE Name="&cache;/DrivePlacement.page"><URL>&src;/DrivePlacement.page</URL><MD5>2de530a99ad249de2f08cbfaf7271c0e</MD5></FILE>
 <FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46775b62e43f6195654204c55cee8c1e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>f7604031b13c7084d22071d8be70fdf0</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>0e63b09c2d8a0bef9224a4bd4a89e33a</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>50b08459604492e7767875f9f4912da4</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>7353fec7e6020b98320c88e05168cd9f</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>05a8a86a7fd0a76a873544b97d563fa2</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.js"><URL>&src;/DrivePlacementDash.js</URL><MD5>54186d07da7ef5697712cc8335174d87</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>2f69bd0f8964d505107dc6cda510f7ca</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>b073086dd4542e794fccf95482240c9f</MD5></FILE>
+<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>c53c8c72088a32c7249a822955710af6</MD5></FILE>
+<FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>c07b6b4f12fcf85aa72b3dcd08f1224a</MD5></FILE>
+<FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>b7fd6a957e0304de5d78c75719267c98</MD5></FILE>
+<FILE Name="&cache;/DrivePlacementDash.js"><URL>&src;/DrivePlacementDash.js</URL><MD5>db6d639322b379ad400e099033cfb4bb</MD5></FILE>
 <FILE Name="&cache;/set-dash.php"><URL>&src;/set-dash.php</URL><MD5>3cb6953b32eb75a2cfdcd24d45b93856</MD5></FILE>
 <FILE Name="&cache;/save.php"><URL>&src;/save.php</URL><MD5>540fd64556c146176abdbba9170a6811</MD5></FILE>
 <FILE Name="&cache;/identify.php"><URL>&src;/identify.php</URL><MD5>e54a34f1ae0212c4484a14759fbbb8d5</MD5></FILE>
-<FILE Name="&cache;/smart-accept.php"><URL>&src;/smart-accept.php</URL><MD5>00000000000000000000000000000000</MD5></FILE>
+<FILE Name="&cache;/smart-accept.php"><URL>&src;/smart-accept.php</URL><MD5>174b1e79e400149c6864324f22012236</MD5></FILE>
 <FILE Name="&cache;/icons/hdd.png"><URL>&src;/icons/hdd.png</URL><MD5>e2b3693ba5490ebd61266ad4e9dadf93</MD5></FILE>
 <FILE Name="&cache;/icons/ssd.png"><URL>&src;/icons/ssd.png</URL><MD5>0cc29b68945714dabcdbc67d8613a727</MD5></FILE>
 <FILE Name="&cache;/icons/nvme.png"><URL>&src;/icons/nvme.png</URL><MD5>ea2e05a4f10629e7e21eade84c4e663d</MD5></FILE>
