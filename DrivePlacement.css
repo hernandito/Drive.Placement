@@ -1052,6 +1052,66 @@
     }
 }
 
+/* ===== Case templates (picker dialog, bay labels on slots) =====
+   Colours as variables, one set per skin, so all four Unraid themes read the same. */
+.dp-wrapper, .dp-tpl-dialog {
+    --dpt-text: #1e293b; --dpt-muted: #475569; --dpt-line: #cbd5e1; --dpt-bay-bg: #f8fafc;
+    --dpt-ok-bg: #ecfdf5; --dpt-ok-fg: #065f46; --dpt-link: #1d4ed8;
+}
+.dp-dark .dp-wrapper, .dp-dark .dp-tpl-dialog {
+    --dpt-text: #e5e7eb; --dpt-muted: #b6bec8; --dpt-line: #4a4e54; --dpt-bay-bg: #2a2d31;
+    --dpt-ok-bg: #12291f; --dpt-ok-fg: #86efac; --dpt-link: #93c5fd;
+}
+/* bay label of a template slot: in the empty slot, and as a small tab above a placed card */
+.dp-slot[data-bay] { position: relative; }
+.dp-slot[data-bay]:not(:has(.dp-card))::after,
+.locked .dp-slot[data-bay]:not(:has(.dp-card))::after { content: "Bay " attr(data-bay) " · empty"; }
+.dp-slot[data-bay]:has(.dp-card)::before {
+    content: attr(data-bay);
+    position: absolute; top: -9px; left: 12px; z-index: 2;
+    font-size: 11px; font-weight: 700; line-height: 16px; padding: 0 6px;
+    border-radius: 4px; border: 1px solid var(--dpt-line);
+    background: var(--dpt-bay-bg); color: var(--dpt-muted);
+}
+/* status line under the toolbar */
+.dp-tpl-status:empty { display: none; }
+.dp-tpl-status { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.45;
+    color: var(--dpt-text); border: 1px solid var(--dpt-line); }
+.dp-tpl-status.dp-tpl-ok { background: var(--dpt-ok-bg); color: var(--dpt-ok-fg); }
+.locked #dp-case-template { display: none; }
+/* template picker: native <dialog>, styled like the colour modal */
+.dp-tpl-dialog { border: none; width: 560px; color: var(--dpt-text); }
+.dp-tpl-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.dp-tpl-dialog form { margin: 0; }
+.dp-tpl-label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+dialog.dp-tpl-dialog select#dp-tpl-select { width: 100%; max-width: none; font-size: 14px; padding: 6px; color: var(--dpt-text); background: var(--dpt-bay-bg); border: 1px solid var(--dpt-line); border-radius: 6px; }
+.dp-tpl-front { display: inline-flex; flex-direction: column; gap: 4px; margin: 14px 0 6px; padding: 8px; border-radius: 8px; border: 1px solid var(--dpt-line); }
+.dp-tpl-row { display: flex; gap: 4px; }
+.dp-tpl-bay { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600;
+    border: 1px solid var(--dpt-line); border-radius: 3px; background: var(--dpt-bay-bg); color: var(--dpt-text); }
+.dp-tpl-v { width: 34px; height: 64px; }
+.dp-tpl-h { width: 96px; height: 24px; }
+.dp-tpl-source { font-size: 12px; line-height: 1.45; color: var(--dpt-muted); word-break: break-word; margin: 6px 0 14px; text-align: left; }
+.dp-tpl-source a { color: var(--dpt-link); text-decoration: underline; }   /* a link inside text needs more than colour (WCAG 1.4.1) */
+.dp-tpl-dialog .dp-modal-foot { display: flex; justify-content: flex-end; gap: 8px; }
+/* dialog buttons in the colours of the plugin's own dialogs (Cancel grey, Apply blue); restated with the element and
+   type because Unraid's button[type] rules (orange outline in white, theme colours in gray/azure) outrank a class */
+dialog.dp-tpl-dialog .dp-modal-foot button[type="submit"] { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+dialog.dp-tpl-dialog .dp-modal-foot button[type="submit"]:hover { background: #e2e8f0 !important; color: #334155; }
+dialog.dp-tpl-dialog .dp-modal-foot button.dp-btn-primary[type="submit"] { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+dialog.dp-tpl-dialog .dp-modal-foot button.dp-btn-primary[type="submit"]:hover { background: #2563eb !important; color: #fff; }
+.dp-dark dialog.dp-tpl-dialog .dp-modal-foot button[type="submit"] { background: #343841; color: #d6dadf; border-color: #4a4e54; }
+.dp-dark dialog.dp-tpl-dialog .dp-modal-foot button[type="submit"]:hover { background: #3f444d !important; color: #e8eaed; }
+.dp-dark dialog.dp-tpl-dialog .dp-modal-foot button.dp-btn-primary[type="submit"] { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+/* The Case template button has type="button", so Unraid's "button:hover[type=button]" (white text on hover in the
+   white theme) and ".Theme--sidebar button[type=button]" (gray/azure colours, hover background !important) outrank
+   ".dp-controls .dp-btn"; the header button colours are restated for it so it looks like its neighbours. */
+.dp-wrapper .dp-controls button#dp-case-template { background: #fff; color: #1d1d1d; border: 1px solid #b4b4b4; }
+.dp-wrapper .dp-controls button#dp-case-template:hover { background: #f4f4f4 !important; color: #1d1d1d; border-color: #9a9a9a; }
+.dp-dark .dp-wrapper .dp-controls button#dp-case-template { background: #2b2b2b; color: #e6e6e6; border-color: #4a4a4a; }
+.dp-dark .dp-wrapper .dp-controls button#dp-case-template:hover { background: #333 !important; color: #e6e6e6; border-color: #5a5a5a; }
+/* ===== END Case templates ===== */
+
 /* ===== Deck Style (shared look with Plugin Deck, Script Deck, Black Box, Backup Check) — page frame only; columns & drive cards untouched ===== */
 .dp-wrapper{background:#ececec;padding:12px 20px 36px;border-radius:0;box-sizing:border-box;max-width:100%;color:#1d1d1d;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
 .dp-header.glass-panel{background:#e5e5e5;border:1px solid #b4b4b4;border-radius:6px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 14px;margin-bottom:12px;align-items:center;gap:14px;flex-wrap:wrap}

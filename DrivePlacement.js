@@ -101,11 +101,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 const titleInput = col.querySelector('.dp-column-title');
                 const title = titleInput ? titleInput.value : "Column";
                 const slots = [];
+                const labels = [];
                 col.querySelectorAll('.dp-slot').forEach(slot => {
                     const card = slot.querySelector('.dp-card');
                     slots.push(card ? card.dataset.id : null);
+                    labels.push(slot.dataset.bay || '');
                 });
-                layout.columns.push({ title, slots });
+                const entry = { title, slots };
+                // Optional, from a case template: the bay label of each slot.
+                if (labels.some(Boolean)) entry.labels = labels;
+                layout.columns.push(entry);
             });
             document.querySelectorAll('.dp-card').forEach(card => {
                 layout.metadata[card.dataset.id] = {
@@ -523,8 +528,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (savedLayout && savedLayout.columns && savedLayout.columns.length > 0) {
             savedLayout.columns.forEach(colData => {
                 const col = createColumnDOM(colData.title);
-                colData.slots.forEach(driveId => {
+                colData.slots.forEach((driveId, i) => {
                     const slot = createEmptySlot();
+                    if (Array.isArray(colData.labels) && colData.labels[i]) slot.dataset.bay = String(colData.labels[i]);
                     if (driveId) {
                         const driveIndex = unplacedDrives.findIndex(d => d.id === driveId);
                         if (driveIndex > -1) {
@@ -597,6 +603,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
         window.dpSizeColumns = sizeColumns;
+        // Small API for DrivePlacementTemplates.js (case templates).
+        window.dpApi = { createColumnDOM, createEmptySlot, checkUnplacedPool, sizeColumns, layoutGrid, unplacedPool,
+                         isLocked: () => isLocked, controlsDiv, toggleBtn };
         requestAnimationFrame(sizeColumns);
         window.addEventListener('load', sizeColumns);
         setTimeout(sizeColumns, 400); // re-run once drive icons have loaded

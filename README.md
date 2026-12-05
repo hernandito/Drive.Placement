@@ -26,6 +26,9 @@ Create with assistance of Claude AI.
 ![Drive Placement - unlocked editing mode](screenshot-unlocked.png)
 **Unlocked Mode**
 
+### Case templates
+* **Case template** - in unlocked mode, **Case template** prefills columns and empty slots to match the front of your case, each slot named as printed on the case (Bay 3, HDD9 ...). The picker shows the front and the manual page each layout comes from. Included: Synology DS2415+, DX1215, DS1821+, DS1819+, DX513, DX517; QNAP TL-D1600S, TL-D800S, TL-D400S, TL-D800C, TR-004; Asustor AS6706T; generic 4/8/12/24-bay shapes. Your drives are not moved: drag them into their bays, then **Save Layout**. Templates live in `templates.json`; a new case is one entry with its source.
+
 ### Drive cards
 * **At-a-glance status** - each card shows the drive's temperature (color-coded pill), usage bar, free space, size, filesystem format, media type, and the last four of the serial number.
 * **Filesystem format** - a small label under the size shows the filesystem (xfs, btrfs, zfs, ntfs, fat, exfat ...).
