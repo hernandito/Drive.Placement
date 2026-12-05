@@ -1104,3 +1104,70 @@
 .dp-dark .dp-pr-opt:has(input:checked){background:#3a2a1a;border-color:#7a4a1c;color:#f3b77a}
 .dp-dark .dp-pr-check{color:#e6e6e6}
 /* ===== END Deck Style ===== */
+
+/* ===== Theme-proof buttons and dark-skin gaps =====
+   Unraid's own button rules reach every <button> on a plugin page, and they win over plain class rules:
+   - white theme: "button[type=button]" and "button:hover[type=button]" outrank the light dialog buttons with
+     type="button": Default showed Unraid's orange outline style, and Cancel and Default turned white-on-light
+     while the pointer was on them (Cancel 1.2:1, Default 1.0:1);
+   - gray and azure (sidebar themes): ".Theme--sidebar button" sets the text and background of every button,
+     and its hover background is !important, so the modal, column and edit-form buttons took the theme's
+     colours (e.g. #606e7f text on #121510 in gray, #9f9180 on the orange Print button in azure).
+   The colours below are the plugin's own, unchanged; they are only restated with a container + element in
+   the selector so they rank above those rules (and with !important where Unraid's rule has it). */
+.dp-wrapper .dp-controls button.dp-btn { background: #fff; color: #1d1d1d; border: 1px solid #b4b4b4; }
+.dp-wrapper .dp-controls button.dp-btn:hover,
+.dp-wrapper .dp-controls button.dp-btn:focus-visible { background: #f4f4f4 !important; color: #1d1d1d; border-color: #9a9a9a; }
+.dp-wrapper .dp-controls button.dp-btn-primary,
+.dp-wrapper .dp-controls button.dp-btn-success { background: #d45e0b; color: #fff; border-color: #d45e0b; }
+.dp-wrapper .dp-controls button.dp-btn-primary:hover,
+.dp-wrapper .dp-controls button.dp-btn-success:hover { background: #b04c06 !important; color: #fff; border-color: #b04c06; }
+.dp-dark .dp-wrapper .dp-controls button.dp-btn { background: #2b2b2b; color: #e6e6e6; border-color: #4a4a4a; }
+.dp-dark .dp-wrapper .dp-controls button.dp-btn:hover,
+.dp-dark .dp-wrapper .dp-controls button.dp-btn:focus-visible { background: #333 !important; color: #e6e6e6; border-color: #5a5a5a; }
+.dp-dark .dp-wrapper .dp-controls button.dp-btn-primary,
+.dp-dark .dp-wrapper .dp-controls button.dp-btn-success { background: #e2701c; color: #fff; border-color: #e2701c; }
+.dp-dark .dp-wrapper .dp-controls button.dp-btn-primary:hover,
+.dp-dark .dp-wrapper .dp-controls button.dp-btn-success:hover { background: #c85f12 !important; color: #fff; border-color: #c85f12; }
+
+.dp-modal .dp-modal-foot button.dp-cat-cancel,
+.dp-modal .dp-cat-row button.dp-cat-reset,
+.dp-wrapper .dp-edit-form button.dp-edit-color-clear { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.dp-modal .dp-modal-foot button.dp-cat-cancel:hover,
+.dp-modal .dp-cat-row button.dp-cat-reset:hover,
+.dp-wrapper .dp-edit-form button.dp-edit-color-clear:hover { background: #e2e8f0 !important; color: #334155; }
+.dp-modal .dp-modal-foot button.dp-cat-apply,
+.dp-wrapper .dp-edit-form button.dp-save-edit { background: #3b82f6; color: #fff; border: 1px solid #3b82f6; }
+.dp-modal .dp-modal-foot button.dp-cat-apply:hover,
+.dp-wrapper .dp-edit-form button.dp-save-edit:hover { background: #2563eb !important; color: #fff; }
+.dp-modal.dp-print-modal .dp-modal-foot button.dp-cat-apply { background: #d45e0b; color: #fff; border-color: #d45e0b; }
+.dp-modal.dp-print-modal .dp-modal-foot button.dp-cat-apply:hover { background: #b04c06 !important; border-color: #b04c06; }
+.dp-dark .dp-modal .dp-modal-foot button.dp-cat-cancel,
+.dp-dark .dp-modal .dp-cat-row button.dp-cat-reset,
+.dp-dark .dp-wrapper .dp-edit-form button.dp-edit-color-clear { background: #343841; color: #d6dadf; border-color: #4a4e54; }
+.dp-dark .dp-modal .dp-modal-foot button.dp-cat-cancel:hover,
+.dp-dark .dp-modal .dp-cat-row button.dp-cat-reset:hover,
+.dp-dark .dp-wrapper .dp-edit-form button.dp-edit-color-clear:hover { background: #3f444d !important; color: #e8eaed; }
+.dp-dark .dp-modal.dp-print-modal .dp-modal-foot button.dp-cat-apply { background: #e2701c; border-color: #e2701c; }
+.dp-dark .dp-modal.dp-print-modal .dp-modal-foot button.dp-cat-apply:hover { background: #c85f12 !important; border-color: #c85f12; }
+
+.dp-wrapper .dp-column button.dp-col-btn { background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; }
+.dp-wrapper .dp-column button.dp-add-row:hover { background: #e0f2fe !important; color: #0284c7; border-color: #7dd3fc; }
+.dp-wrapper .dp-column button.dp-del-col:hover { background: #fee2e2 !important; color: #ef4444; border-color: #fca5a5; }
+/* dark skin: the column buttons had no dark rule and stayed light on dark columns */
+.dp-dark .dp-wrapper .dp-column button.dp-col-btn { background: #2f3337; color: #c3c9d0; border-color: #4a4e54; }
+.dp-dark .dp-wrapper .dp-column button.dp-add-row:hover { background: #1c2f3d !important; color: #7dd3fc; border-color: #2b5a78; }
+.dp-dark .dp-wrapper .dp-column button.dp-del-col:hover { background: #3d1f1f !important; color: #fca5a5; border-color: #7a3434; }
+
+/* dark skin: temperature pills had only light backgrounds (a bright pill on a dark card) */
+.dp-dark .dp-temp.temp-ok   { color: #86efac; background: #1f3326; }
+.dp-dark .dp-temp.temp-cool { color: #7dd3fc; background: #1c2f3d; }
+.dp-dark .dp-temp.temp-warm { color: #fcd34d; background: #3a2c14; }
+.dp-dark .dp-temp.temp-hot  { color: #fca5a5; background: #3d1f1f; }
+/* the round red X on an empty slot is a <button> too (gray/azure gave it the theme's grey) */
+.dp-wrapper .dp-slot button.dp-del-empty-slot { background: #ef4444 !important; color: #fff; border: none; }
+
+/* dark skin: an empty slot kept the light theme's 40 % white fill, a light-grey box on a dark page */
+.dp-dark .dp-slot:not(:has(.dp-card)) { background: rgba(255, 255, 255, 0.03); border-color: #5b6470; }
+.dp-dark.locked .dp-slot:not(:has(.dp-card)) { background: transparent; border-color: #3a3d42; }
+/* ===== END theme-proof buttons ===== */
