@@ -1,0 +1,143 @@
+{
+ "about": "Drive maker shown on each card. Matched first on the Model Family that smartmontools' drive database gives for the model (family = family-name prefixes; 'Crucial/Micron' families fall through to the model match), then on the upper-case model (match = regex). logo = SVG in this folder, from Simple Icons 16.39.0 (CC0), drawn as a CSS mask in the text colour so it follows every theme; kind symbol = mark + name, wordmark = mark only, text = name only. Makers that Simple Icons lacks (WD, Crucial, Micron, SanDisk), or whose own logo rules ask for permission (Samsung), are text. Wordmark SVGs have their viewBox cropped to the drawing (measured with the browser's getBBox), and 'aspect' (width/height) sizes them, so a wide wordmark is not shrunk into a square.",
+ "brands": [
+  {
+   "id": "seagate",
+   "name": "Seagate",
+   "family": [
+    "Seagate"
+   ],
+   "match": "^(SEAGATE|ST\\d)",
+   "logo": "seagate.svg",
+   "kind": "symbol",
+   "licence": "CC0-1.0 (Simple Icons 16.39.0, LICENSE-simple-icons.txt); the mark itself remains its owner's trademark (Simple Icons DISCLAIMER.md)",
+   "source": "https://branding.seagate.com/productpage/3fc51aba-c35a-4eff-a833-a258b0440bd2"
+  },
+  {
+   "id": "wd",
+   "name": "WD",
+   "family": [
+    "Western Digital",
+    "WDC"
+   ],
+   "match": "^(WDC|WD\\d|WD[A-Z]|WESTERN)",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "no redistributable WD artwork in Simple Icons 16.39.0"
+  },
+  {
+   "id": "hgst",
+   "name": "HGST",
+   "family": [
+    "HGST"
+   ],
+   "match": "^(HGST|HUS|HUH|HUA|HDN)",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "HGST drives: not the Hitachi mark (HGST was a WD company from 2012)"
+  },
+  {
+   "id": "hitachi",
+   "name": "Hitachi",
+   "family": [
+    "Hitachi"
+   ],
+   "match": "^(HITACHI|HDS\\d|HDT\\d|HTS\\d)",
+   "logo": "hitachi.svg",
+   "kind": "wordmark",
+   "licence": "CC0-1.0 (Simple Icons 16.39.0, LICENSE-simple-icons.txt); the mark itself remains its owner's trademark (Simple Icons DISCLAIMER.md)",
+   "source": "https://commons.wikimedia.org/wiki/File:Hitachi_inspire_the_next-Logo.svg",
+   "aspect": 6.19
+  },
+  {
+   "id": "toshiba",
+   "name": "Toshiba",
+   "family": [
+    "Toshiba"
+   ],
+   "match": "^(TOSHIBA|HDW|MG\\d|MD\\d|DT\\d|MQ\\d|MN\\d)",
+   "logo": "toshiba.svg",
+   "kind": "wordmark",
+   "licence": "CC0-1.0 (Simple Icons 16.39.0, LICENSE-simple-icons.txt); the mark itself remains its owner's trademark (Simple Icons DISCLAIMER.md)",
+   "source": "https://commons.wikimedia.org/wiki/File:Toshiba_logo.svg",
+   "aspect": 6.56
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "family": [
+    "Intel"
+   ],
+   "match": "^(INTEL|SSDPE|SSDSC)",
+   "logo": "intel.svg",
+   "kind": "wordmark",
+   "licence": "CC0-1.0 (Simple Icons 16.39.0, LICENSE-simple-icons.txt); the mark itself remains its owner's trademark (Simple Icons DISCLAIMER.md)",
+   "source": "https://www.intel.com/content/www/us/en/newsroom/resources/press-kits-intel-overview.html",
+   "aspect": 2.58
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "family": [
+    "Kingston"
+   ],
+   "match": "^(KINGSTON|SA400|SNV\\d|SKC\\d)",
+   "logo": "kingstontechnology.svg",
+   "kind": "symbol",
+   "licence": "CC0-1.0 (Simple Icons 16.39.0, LICENSE-simple-icons.txt); the mark itself remains its owner's trademark (Simple Icons DISCLAIMER.md)",
+   "source": "https://www.kingston.com"
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "family": [
+    "Samsung",
+    "SAMSUNG"
+   ],
+   "match": "^(SAMSUNG|MZ-)",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "Simple Icons has Samsung, but Samsung publishes its own logo-use rules; text used instead"
+  },
+  {
+   "id": "crucial",
+   "name": "Crucial",
+   "family": [
+    "Crucial"
+   ],
+   "match": "^(CRUCIAL|CT\\d)",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "not in Simple Icons 16.39.0"
+  },
+  {
+   "id": "micron",
+   "name": "Micron",
+   "family": [
+    "Micron"
+   ],
+   "match": "^(MICRON|MTFD)",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "not in Simple Icons 16.39.0"
+  },
+  {
+   "id": "sandisk",
+   "name": "SanDisk",
+   "family": [
+    "SanDisk",
+    "Sandisk"
+   ],
+   "match": "^SANDISK",
+   "logo": null,
+   "kind": "text",
+   "licence": "text wordmark (plain text, no artwork)",
+   "source": "not in Simple Icons 16.39.0"
+  }
+ ]
+}

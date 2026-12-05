@@ -111,6 +111,13 @@
 <FILE Name="&cache;/icons/ssd.png"><URL>&src;/icons/ssd.png</URL><MD5>0cc29b68945714dabcdbc67d8613a727</MD5></FILE>
 <FILE Name="&cache;/icons/nvme.png"><URL>&src;/icons/nvme.png</URL><MD5>ea2e05a4f10629e7e21eade84c4e663d</MD5></FILE>
 <FILE Name="&cache;/icons/usb.png"><URL>&src;/icons/usb.png</URL><MD5>f0994ba63204e8608338a80ce0cdfe2f</MD5></FILE>
+<FILE Name="&cache;/logos/brands.json"><URL>&src;/logos/brands.json</URL><MD5>7725aabf98788f23b5f413c5492d69fc</MD5></FILE>
+<FILE Name="&cache;/logos/LICENSE-simple-icons.txt"><URL>&src;/logos/LICENSE-simple-icons.txt</URL><MD5>e9e7563c60c14b2443565eda5e54f883</MD5></FILE>
+<FILE Name="&cache;/logos/seagate.svg"><URL>&src;/logos/seagate.svg</URL><MD5>4206174b089c14a52619ab2b52008aec</MD5></FILE>
+<FILE Name="&cache;/logos/toshiba.svg"><URL>&src;/logos/toshiba.svg</URL><MD5>72e10dc83f84216e0eee59f6e26094f6</MD5></FILE>
+<FILE Name="&cache;/logos/hitachi.svg"><URL>&src;/logos/hitachi.svg</URL><MD5>ac35cf38f34d4730d5f973e37f4539ee</MD5></FILE>
+<FILE Name="&cache;/logos/intel.svg"><URL>&src;/logos/intel.svg</URL><MD5>cf56f5a92f8b6c9e0f8fe29341d75727</MD5></FILE>
+<FILE Name="&cache;/logos/kingstontechnology.svg"><URL>&src;/logos/kingstontechnology.svg</URL><MD5>c179e7b3651a71f659bd91094ea13950</MD5></FILE>
 <FILE Name="&cache;/README.md"><URL>&src;/description.txt</URL><MD5>9d3f6571f3b3c876f467163d97115526</MD5></FILE>
 <FILE Name="&cache;/&name;.png"><URL>&src;/icon.png</URL><MD5>b2dc5e9ec88bf634fd4682efa5c6f221</MD5></FILE>
 

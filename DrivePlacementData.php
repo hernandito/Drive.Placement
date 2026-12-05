@@ -52,6 +52,35 @@ if (!function_exists('dp_formatSize')) {
         return ['temp' => null, 'spundown' => false];
     }
 
+    // Model Family from smartmontools' own drive database (drivedb.h), looked up by model string with
+    // `smartctl -P showall MODEL`: this reads only the database, never a disk, so a sleeping disk stays asleep.
+    // Cached per model in RAM (/var/local); the cache is dropped when smartctl or its drivedb changes.
+    // A lookup that did not answer (no smartctl, timeout) is not cached.
+    function dp_family($model) {
+        static $cache = null, $dirty = false;
+        $file = '/var/local/driveplacement-family.json';
+        $model = trim((string)$model);
+        if ($model === '' || strlen($model) > 64 || !preg_match('/^[\x20-\x7e]+$/', $model)) return '';
+        if ($cache === null) {
+            $stamp = '';
+            foreach (['/usr/sbin/smartctl', '/usr/share/smartmontools/drivedb.h', '/var/lib/smartmontools/drivedb/drivedb.h'] as $f)
+                $stamp .= is_file($f) ? $f . ':' . filemtime($f) . ';' : '';
+            $c = json_decode((string)@file_get_contents($file), true);
+            $cache = (is_array($c) && ($c['stamp'] ?? '') === $stamp && is_array($c['m'] ?? null)) ? $c : ['stamp' => $stamp, 'm' => []];
+            register_shutdown_function(function () use (&$cache, &$dirty, $file) {
+                $tmp = "$file." . getmypid();
+                if ($dirty && @file_put_contents($tmp, json_encode($cache)) !== false) @rename($tmp, $file);
+            });
+        }
+        if (!array_key_exists($model, $cache['m'])) {
+            $out = (string)shell_exec('timeout 5 smartctl -P showall ' . escapeshellarg($model) . ' 2>&1');
+            if (!preg_match('/smartmontools Database|No presets are defined/', $out)) return '';
+            $cache['m'][$model] = preg_match('/^MODEL FAMILY:\s*(.+)$/m', $out, $m) ? trim($m[1]) : '';
+            $dirty = true;
+        }
+        return $cache['m'][$model];
+    }
+
     // Tidy a raw filesystem type into a short lowercase label. '' = don't show (parity / none).
     function dp_prettyFs($fs) {
         $fs = strtolower(trim((string)$fs));
@@ -63,6 +92,20 @@ if (!function_exists('dp_formatSize')) {
             'ext4' => 'ext4', 'ext3' => 'ext3', 'ext2' => 'ext2', 'iso9660' => 'iso', 'swap' => 'swap',
         ];
         return $map[$fs] ?? $fs;
+    }
+
+    // Maker id for the card (logos/brands.json): the drive database family name first (dp_family), then the model string.
+    function dp_brand($model, $family) {
+        static $brands = null;
+        if ($brands === null) {
+            $j = json_decode((string)@file_get_contents(__DIR__ . '/logos/brands.json'), true);
+            $brands = is_array($j['brands'] ?? null) ? $j['brands'] : [];
+        }
+        foreach ($brands as $b) foreach ($b['family'] ?? [] as $f)
+            if ($family !== '' && strncasecmp($family, $f . ' ', strlen($f) + 1) === 0) return $b['id'];
+        $m = strtoupper(str_replace('_', ' ', trim((string)$model)));
+        foreach ($brands as $b) if ($m !== '' && preg_match('/' . str_replace('/', '\\/', $b['match']) . '/', $m) === 1) return $b['id'];
+        return '';
     }
 
     // Map a drive's unRAID "type" to a Drive Placement category key.
@@ -123,6 +166,7 @@ if (!function_exists('dp_formatSize')) {
                 'name' => $data['name'],
                 'model' => $cleanModel,
                 'serial' => $cleanSerial,
+                'brand' => dp_brand($cleanModel, dp_family($cleanModel)),
                 'size' => dp_formatSize(($data['size'] ?? 0) * 1024),
                 'type' => $data['type'] ?? 'Data',
                 'mediaType' => 'default',
@@ -193,6 +237,7 @@ if (!function_exists('dp_formatSize')) {
                 'name' => 'Mount: /dev/' . strtolower($devName),
                 'model' => !empty($row['MODEL']) ? $row['MODEL'] : 'Unknown',
                 'serial' => $serial,
+                'brand' => dp_brand($row['MODEL'] ?? '', dp_family($row['MODEL'] ?? '')),
                 'size' => dp_formatSize((float)($row['SIZE'] ?? 0)),
                 'type' => 'Unassigned',
                 'mediaType' => 'default',

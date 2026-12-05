@@ -333,6 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="dp-size-stack">
                             <span class="dp-size-val">${esc(drive.size || "Unknown")}</span>
                             ${fmtHtml}
+                            ${brandHtmlFor(drive.brand)}
                         </span>
                     </div>
 
@@ -449,6 +450,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (editCol) editCol.draggable = !isLocked;
                 if (!isLocked && saveBtn) saveBtn.click();  // persist immediately
             });
+        }
+
+        // Drive maker: id from the server (dp_brand: drive database family, then the model string). A Simple Icons
+        // mark (CC0, logos/) is drawn as a CSS mask in the text colour; makers without a mark are shown as text.
+        const dpBrandList = (typeof dpBrands !== 'undefined' && dpBrands && Array.isArray(dpBrands.brands)) ? dpBrands.brands : [];
+        function brandHtmlFor(id) {
+            const b = id ? dpBrandList.find(x => x.id === id) : null;
+            if (!b) return '';
+            const name = esc(b.name);
+            if (b.logo && /^[a-z0-9-]+\.svg$/.test(b.logo)) {
+                const url = '/plugins/driveplacement/logos/' + b.logo;
+                const mark = `<span class="dp-brand-mark dp-brand-${b.kind === 'wordmark' ? 'word' : 'sym'}" style="--dp-logo:url('${url}')${b.aspect ? `;--dp-ar:${Number(b.aspect)}` : ''}" aria-hidden="true"></span>`;
+                return `<span class="dp-brand" role="img" aria-label="${name}" title="${name}">${mark}${b.kind === 'symbol' ? `<span class="dp-brand-text">${name}</span>` : ''}</span>`;
+            }
+            return `<span class="dp-brand" title="${name}"><span class="dp-brand-text">${name}</span></span>`;
         }
 
         function createColumnDOM(titleText) {

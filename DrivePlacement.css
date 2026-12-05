@@ -810,6 +810,15 @@
 
 /* Badge now lives in-flow at the head-row's right edge, so no padding hack is needed. */
 
+/* ===== Drive maker: Simple Icons mark drawn in the text colour (CSS mask), or the maker's name as text ===== */
+.dp-wrapper { --dpb-fg: #475569; }
+.dp-dark .dp-wrapper { --dpb-fg: #b6bec8; }
+.dp-brand { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0 3px; color: var(--dpb-fg); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.dp-brand-mark { display: inline-block; background-color: currentColor;
+    -webkit-mask: var(--dp-logo) center / contain no-repeat; mask: var(--dp-logo) center / contain no-repeat; }
+.dp-brand-sym { width: 13px; height: 13px; }
+.dp-brand-word { height: 9px; width: calc(9px * var(--dp-ar, 4)); }   /* --dp-ar = the cropped wordmark's width/height (brands.json aspect) */
+
 /* ============================================================
    Category Colors button + modal
    ============================================================ */
