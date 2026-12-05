@@ -28,6 +28,7 @@ Create with assistance of Claude AI.
 
 ### Drive cards
 * **At-a-glance status** - each card shows the drive's temperature (color-coded pill), usage bar, free space, size, filesystem format, media type, and the last four of the serial number.
+* **Drive maker** - a small maker mark or name on each card, taken from the smartmontools drive database family (then the model name). Marks are from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0, see `logos/`), drawn in the theme's text colour; WD, HGST, Samsung, Crucial, Micron and SanDisk are shown as text.
 * **Filesystem format** - a small label under the size shows the filesystem (xfs, btrfs, zfs, ntfs, fat, exfat ...).
 * **Unassigned device support** - UD drives get the same temperature, usage, and free-space readout as array and pool drives. A device that isn't mounted is clearly flagged **Not mounted** in place of the usage bar.
 * **Multi-partition drives** - a UD drive with more than one partition lists each partition below the card (name, format, and usage, or "Not mounted"), so a multi-partition external or backup drive reads clearly.

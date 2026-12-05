@@ -19,6 +19,7 @@ $jsVer    = @filemtime("$dpBase/DrivePlacement.js")  ?: time();
 <script src="/plugins/driveplacement/DrivePlacement.js?v=<?php echo $jsVer; ?>"></script>
 <script>
     const serverDrives = <?php echo json_encode($driveData, JSON_INVALID_UTF8_SUBSTITUTE); ?>;
+    const dpBrands = <?php echo json_encode(json_decode((string)@file_get_contents("$dpBase/logos/brands.json"), true), JSON_INVALID_UTF8_SUBSTITUTE); ?>;
     const savedLayout = <?php echo json_encode($savedLayout, JSON_INVALID_UTF8_SUBSTITUTE); ?>;
     const dpDarkTheme = <?php echo $dpDark ? 'true' : 'false'; ?>;
     document.body.classList.toggle('dp-dark', dpDarkTheme);
