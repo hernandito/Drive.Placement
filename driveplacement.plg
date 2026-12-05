@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "driveplacement">
 <!ENTITY author "hernandito">
-<!ENTITY version "2026.12.03">
+<!ENTITY version "2026.12.05">
 <!ENTITY github "hernandito/Drive.Placement">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&github;/main/&name;.plg">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&name;">
@@ -12,12 +12,20 @@
 <PLUGIN name="&name;"
         author="&author;"
         version="&version;"
-        launch="/Settings/DrivePlacement"
+        launch="Settings/DrivePlacement"
         pluginURL="&pluginURL;"
         support="https://github.com/&github;"
         min="6.12.0">
 
 <CHANGES>
+###2026.12.05
+- Drive health now watches SMART, not just unRAID's disabled/error state. A drive that is failing turns red: SMART self-test FAILED, an attribute failing now, a large number of bad sectors (100+ reallocated, or 10+ pending or offline-uncorrectable), or bad-sector counts that keep going up. Thanks to the forum user who reported a failing drive with a stack of reallocated sectors that stayed green.
+- New amber card for a likely cable or connection problem: CRC errors or command timeouts that are going up. These are usually a loose or faulty cable, not a failing drive.
+- Counts that were already there when a drive is first seen are remembered and never raise an alarm; only new growth does. Hover a red or amber card for the reason; its Edit panel explains it and, for counts that went up, has "Accept current counts". Reads unRAID's own SMART reports, so no drive is woken up, and works for Unassigned Devices too.
+- Fixed: the plugin icon on the Plugins page opened a broken address (https://settings/DrivePlacement).
+- Fixed: the flash drive showed "-0:0" instead of the last four characters of its serial.
+- Removed the hidden screenshot demo card.
+
 ###2026.12.03
 - New look, shared with Plugin Deck, Script Deck, Black Box and Backup Check: a grey header bar, compact buttons in the family orange, and the view selector as a filter row. Drive cards and columns are unchanged.
 - Print now opens a small dialog: choose Portrait, Landscape or Auto, Letter or A4 paper, and "Fit to one page", which scales the report to a single sheet whatever printer or browser you use. Your choices are remembered.
@@ -107,6 +115,7 @@
 <FILE Name="&cache;/set-dash.php"><URL>&src;/set-dash.php</URL><MD5>3cb6953b32eb75a2cfdcd24d45b93856</MD5></FILE>
 <FILE Name="&cache;/save.php"><URL>&src;/save.php</URL><MD5>540fd64556c146176abdbba9170a6811</MD5></FILE>
 <FILE Name="&cache;/identify.php"><URL>&src;/identify.php</URL><MD5>e54a34f1ae0212c4484a14759fbbb8d5</MD5></FILE>
+<FILE Name="&cache;/smart-accept.php"><URL>&src;/smart-accept.php</URL><MD5>00000000000000000000000000000000</MD5></FILE>
 <FILE Name="&cache;/icons/hdd.png"><URL>&src;/icons/hdd.png</URL><MD5>e2b3693ba5490ebd61266ad4e9dadf93</MD5></FILE>
 <FILE Name="&cache;/icons/ssd.png"><URL>&src;/icons/ssd.png</URL><MD5>0cc29b68945714dabcdbc67d8613a727</MD5></FILE>
 <FILE Name="&cache;/icons/nvme.png"><URL>&src;/icons/nvme.png</URL><MD5>ea2e05a4f10629e7e21eade84c4e663d</MD5></FILE>

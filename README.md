@@ -32,7 +32,9 @@ Create with assistance of Claude AI.
 * **Unassigned device support** - UD drives get the same temperature, usage, and free-space readout as array and pool drives. A device that isn't mounted is clearly flagged **Not mounted** in place of the usage bar.
 * **Multi-partition drives** - a UD drive with more than one partition lists each partition below the card (name, format, and usage, or "Not mounted"), so a multi-partition external or backup drive reads clearly.
 * **Identify a drive** - a small lightbulb button blinks the drive's own activity LED (a brief, read-only access burst), so you can spot the exact physical drive in the bay.
-* **Health highlighting** - a drive with an issue (error, disabled, or failed) is highlighted with a red card, overriding any assigned color.
+* **Health highlighting** - a drive that is failing is highlighted with a **red card**, overriding any assigned color: disabled or erroring in unRAID, SMART self-test FAILED, an attribute failing now, a large number of bad sectors (100+ reallocated, or 10+ pending / offline-uncorrectable), or bad-sector counts that keep going up.
+* **Cable warnings** - CRC errors or command timeouts that are going up turn the card **amber**: usually a loose or faulty cable or connection, not a failing drive.
+* **No false alarms from old counts** - counts a drive already had when Drive Placement first saw it are remembered and never alert; only new growth does. Hover a red or amber card for the reason; its Edit panel explains it and offers "Accept current counts". SMART data comes from unRAID's own reports, so no drive is ever woken up to check, and Unassigned Devices are covered too.
 * **Spun-down indicator** - drives that are asleep show a "Zzz" marker and a dimmed icon.
 * **Categories** - Array (Data), Parity, Pool (cache), Unassigned (UD), and Flash each get their own badge.
 

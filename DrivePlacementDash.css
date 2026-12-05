@@ -15,6 +15,7 @@
 .dp-ds-active { color: #3b9c2d; font-weight: 600; }
 .dp-ds-sleep  { color: #808080; font-weight: 600; }
 .dp-ds-issue  { color: #c0392b; font-weight: 600; }
+.dp-ds-warn   { color: #c2690a; font-weight: 600; }
 .dp-ds-hot    { color: inherit; opacity: 0.8; }
 .dp-dash-open { margin-left: auto; font-size: 11px; text-decoration: none; opacity: 0.85; }
 .dp-dash-open:hover { text-decoration: underline; }
@@ -49,6 +50,14 @@
     background: #e24b4a !important; color: #fff !important;
     border-color: #a32d2d;
 }
+/* Cable / connection warning: same chip, amber. */
+.dp-dchip.dp-warn {
+    background: #f0a030 !important; color: #1a1a1a !important;
+    border-color: #b45f06;
+}
+.dp-pop-alert { margin-top: 6px; font-size: 11px; line-height: 1.35; color: #c0392b; }
+.dp-pop-alert.warn { color: #b45f06; }
+.dp-pop-alert div + div { margin-top: 3px; }
 
 /* ---- responsive levels (class set by JS on .dp-dash) ---- */
 .dp-dash.dp-lvl-2 .dp-dc-cat { display: none; }

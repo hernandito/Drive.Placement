@@ -83,8 +83,111 @@ if (!function_exists('dp_formatSize')) {
         return $m[$cat] ?? 'Data';
     }
 
+    /* ---------------- SMART watch ----------------
+     * Reads the SMART reports unRAID's monitor already keeps in /var/local/emhttp/smart/<name>
+     * (no smartctl call, no disk is woken) and turns them into an alert level:
+     *
+     *   fail (red card)   - the drive itself is failing:
+     *                       SMART self-test FAILED, an attribute FAILING_NOW,
+     *                       a large stack (reallocated >= 100, pending or offline-uncorrectable >= 10),
+     *                       or any INCREASE in reallocated (5), reported-uncorrectable (187),
+     *                       pending (197) or offline-uncorrectable (198) sectors.
+     *   warn (amber card) - probably a cable / connection problem, not the drive:
+     *                       an INCREASE in UDMA CRC errors (199) or command timeouts (188).
+     *
+     * "Increase" is against the counts stored per drive (by serial) in smart-watch.json on the
+     * flash. The first time a drive is seen its current counts are stored and nothing alerts, so
+     * old, settled counts never raise an alarm. Counts that drop are lowered in the file. An
+     * increase keeps alerting until "Accept current counts" (Edit panel, smart-accept.php).
+     * The file is written only when something changes.
+     */
+    function dp_smartLabels() {
+        return [5 => 'Reallocated sectors', 187 => 'Reported uncorrectable errors', 197 => 'Pending sectors',
+                198 => 'Offline uncorrectable sectors', 199 => 'UDMA CRC errors', 188 => 'Command timeouts'];
+    }
+
+    // Parse one cached SMART report: overall result, FAILING_NOW attributes, raw counts of the watched ones.
+    function dp_smartRead($name) {
+        $r = ['ok' => false, 'failed' => false, 'failing' => [], 'counts' => []];
+        if (!preg_match('/^[\w.~-]+$/', (string)$name)) return $r;
+        $file = "/var/local/emhttp/smart/$name";
+        if (!is_file($file) || filesize($file) === 0) return $r;
+        $text = (string)@file_get_contents($file);
+        $r['ok'] = true;
+        // Same test as unRAID's Dashboard: grep -Pom1 '^SMART.+: \K[A-Z]+' (e.g. "...result: FAILED!")
+        if (preg_match('/^SMART.+: ([A-Z]+)/m', $text, $m) && in_array($m[1], ['FAILED', 'NOK'], true)) $r['failed'] = true;
+        $labels = dp_smartLabels();
+        foreach (explode("\n", $text) as $ln) {
+            $f = preg_split('/\s+/', trim($ln));
+            if (count($f) < 10 || !ctype_digit($f[0])) continue;
+            $id = (int)$f[0];
+            if (strpos($f[8], 'FAILING_NOW') !== false)
+                $r['failing'][] = $labels[$id] ?? ucfirst(strtolower(str_replace('_', ' ', $f[1])));
+            if (isset($labels[$id]) && preg_match('/^\d+/', $f[9], $mm)) $r['counts'][$id] = (int)$mm[0];
+        }
+        return $r;
+    }
+
+    function dp_smartWatchFile() { return '/boot/config/plugins/driveplacement/smart-watch.json'; }
+    function dp_smartWatchLoad() {
+        $w = json_decode((string)@file_get_contents(dp_smartWatchFile()), true);
+        return is_array($w) ? $w : [];
+    }
+    function dp_smartWatchSave($w) {
+        $f = dp_smartWatchFile();
+        @mkdir(dirname($f), 0755, true);
+        if (@file_put_contents("$f.tmp", json_encode($w, JSON_PRETTY_PRINT), LOCK_EX) !== false) @rename("$f.tmp", $f);
+    }
+
+    // Assess one drive. $name = unRAID name (disk3, parity, cache) or sdX for UD; $serial = watch key.
+    // Returns ['level' => ok|warn|fail, 'reasons' => [...], 'growth' => bool (Accept can clear it)].
+    function dp_smartAssess($name, $serial, &$watch, &$dirty) {
+        $out = ['level' => 'ok', 'reasons' => [], 'growth' => false];
+        $s = dp_smartRead($name);
+        if (!$s['ok'] || $serial === '') return $out;
+        $labels = dp_smartLabels();
+        $cur  = $s['counts'];
+
+        // First sight: remember the current counts, alert on nothing that already existed.
+        if (!isset($watch[$serial]['base']) || !is_array($watch[$serial]['base'])) {
+            $watch[$serial] = ['base' => $cur, 'since' => date('Y-m-d')];
+            $dirty = true;
+        }
+        $base  = $watch[$serial]['base'];
+        $since = $watch[$serial]['since'] ?? '';
+        foreach ($cur as $id => $v) {                      // a count that dropped (e.g. pending re-mapped) lowers the base
+            if (isset($base[$id]) && $v < $base[$id]) { $base[$id] = $v; $watch[$serial]['base'][$id] = $v; $dirty = true; }
+            if (!isset($base[$id])) { $base[$id] = $v; $watch[$serial]['base'][$id] = $v; $dirty = true; }
+        }
+
+        $fail = []; $warn = [];
+        if ($s['failed']) $fail[] = 'SMART self-test: FAILED. The drive reports that it is failing. Back up its data and replace it.';
+        foreach (array_unique($s['failing']) as $lab) $fail[] = "$lab: failing now (past the manufacturer's limit). Replace this drive.";
+        if (($cur[5] ?? 0) >= 100) $fail[] = 'Reallocated sectors: ' . $cur[5] . '. A large number of bad sectors. Plan to replace this drive.';
+        foreach ([197, 198] as $id) if (($cur[$id] ?? 0) >= 10) $fail[] = $labels[$id] . ': ' . $cur[$id] . '. Data on the drive cannot be read reliably. Replace this drive.';
+        $from = $since !== '' ? " since $since" : '';
+        foreach ([5, 187, 197, 198] as $id) {
+            if (isset($cur[$id], $base[$id]) && $cur[$id] > $base[$id]) {
+                $fail[] = $labels[$id] . ': ' . $base[$id] . ' → ' . $cur[$id] . "$from. The drive is developing new bad sectors. Back up its data and plan to replace it.";
+                $out['growth'] = true;
+            }
+        }
+        foreach ([199 => 'Data errors between the drive and its controller. Usually a loose or faulty SATA cable or backplane connection, not the drive itself. Reseat or replace the cable.',
+                  188 => 'The drive did not answer in time. Often a cable, controller or power problem rather than the drive itself. Check its cable and power connection.'] as $id => $why) {
+            if (isset($cur[$id], $base[$id]) && $cur[$id] > $base[$id]) {
+                $warn[] = $labels[$id] . ': ' . $base[$id] . ' → ' . $cur[$id] . "$from. $why";
+                $out['growth'] = true;
+            }
+        }
+        if ($fail)      { $out['level'] = 'fail'; $out['reasons'] = array_merge($fail, $warn); }
+        elseif ($warn)  { $out['level'] = 'warn'; $out['reasons'] = $warn; }
+        return $out;
+    }
+
     // Build the full $driveData list from disks.ini + lsblk (UD) probing.
     function dp_buildDriveData() {
+        $smartWatch = dp_smartWatchLoad();
+        $smartDirty = false;
         $disks = parse_ini_file("/var/local/emhttp/disks.ini", true);
         $driveData = [];
         $assignedDevices = [];
@@ -94,7 +197,8 @@ if (!function_exists('dp_formatSize')) {
             if (empty($data['id']) || ($data['status'] ?? '') === 'DISK_NP') continue;
             if (!empty($data['device'])) $assignedDevices[] = $data['device'];
 
-            $idParts = explode('_', $data['id']);
+            // USB devices carry a "-0:0" (host:LUN) suffix after the serial; it isn't part of it.
+            $idParts = explode('_', preg_replace('/-\d+:\d+$/', '', $data['id']));
             if (count($idParts) > 1) {
                 $cleanSerial = array_pop($idParts);
                 $cleanModel  = implode(' ', $idParts);
@@ -108,6 +212,15 @@ if (!function_exists('dp_formatSize')) {
             $udColor   = $data['color'] ?? '';
             $health    = 'ok';
             if (($status !== 'DISK_OK' && $status !== '') || $numErrors > 0 || strpos($udColor, 'red') === 0) $health = 'issue';
+            $alerts = [];
+            if ($health === 'issue') $alerts[] = $numErrors > 0
+                ? "unRAID reports $numErrors read/write error" . ($numErrors > 1 ? 's' : '') . ' on this drive since the array started.'
+                : 'unRAID reports this drive as disabled or not working.';
+            $smart = ['level' => 'ok', 'reasons' => [], 'growth' => false];
+            if (($data['type'] ?? '') !== 'Flash') $smart = dp_smartAssess($data['name'] ?? '', $cleanSerial, $smartWatch, $smartDirty);
+            if ($smart['level'] === 'fail') $health = 'issue';
+            elseif ($smart['level'] === 'warn' && $health === 'ok') $health = 'warning';
+            $alerts = array_merge($alerts, $smart['reasons']);
 
             $tempRaw  = $data['temp'] ?? '';
             $temp     = is_numeric($tempRaw) ? (int)$tempRaw : null;
@@ -129,6 +242,10 @@ if (!function_exists('dp_formatSize')) {
                 'temp' => $temp,
                 'spundown' => $spundown,
                 'health' => $health,
+                'alerts' => $alerts,
+                'smartName' => $data['name'] ?? '',
+                'smartKey' => $cleanSerial,
+                'canAccept' => $smart['growth'],
                 'usedPct' => $usedPct,
                 'freeLabel' => $freeLabel,
                 'format' => dp_prettyFs($data['fsType'] ?? ''),
@@ -187,6 +304,7 @@ if (!function_exists('dp_formatSize')) {
             }
 
             $stableId = !empty($row['SERIAL']) ? $row['SERIAL'] : (!empty($row['WWN']) ? $row['WWN'] : $devName);
+            $udSmart  = dp_smartAssess($devName, (string)$stableId, $smartWatch, $smartDirty);   // unRAID keeps UD reports as smart/sdX
 
             $driveData[] = [
                 'id' => "ud_" . md5($stableId),
@@ -198,7 +316,11 @@ if (!function_exists('dp_formatSize')) {
                 'mediaType' => 'default',
                 'temp' => $probe['temp'],
                 'spundown' => $probe['spundown'],
-                'health' => 'ok',
+                'health' => $udSmart['level'] === 'fail' ? 'issue' : ($udSmart['level'] === 'warn' ? 'warning' : 'ok'),
+                'alerts' => $udSmart['reasons'],
+                'smartName' => $devName,
+                'smartKey' => (string)$stableId,
+                'canAccept' => $udSmart['growth'],
                 'usedPct' => $topUsed,
                 'freeLabel' => $topFree,
                 'format' => $topFmt,
@@ -207,9 +329,13 @@ if (!function_exists('dp_formatSize')) {
             ];
         }
 
+        if ($smartDirty) dp_smartWatchSave($smartWatch);
         return $driveData;
     }
 }
+
+// smart-accept.php only needs the functions above.
+if (defined('DP_NO_BUILD')) return;
 
 // ---- Resolve $driveData (with optional short-lived cache) ----
 $dpCacheTtl  = defined('DP_DATA_CACHE_TTL') ? (int)DP_DATA_CACHE_TTL : 0;
@@ -224,15 +350,6 @@ if ($driveData === null) {
     if ($dpCacheTtl > 0) @file_put_contents($dpCacheFile, json_encode($driveData));
 }
 
-// Demo cards for documentation screenshots (off by default).
-if (!empty($_GET['dpdemo'])) {
-    $driveData[] = [
-        'id' => 'demo_bad', 'name' => 'Disk 10', 'model' => 'Seagate IronWolf ST16000NT001',
-        'serial' => 'DEMO0F57H', 'size' => '16 TB', 'type' => 'Data', 'mediaType' => 'default',
-        'temp' => 52, 'spundown' => false, 'health' => 'issue', 'usedPct' => 71, 'freeLabel' => '1.71 TB',
-        'format' => 'xfs', 'mounted' => true, 'partitions' => []
-    ];
-}
 
 // ---- layout.json ----
 $dpLayoutFile = "/boot/config/plugins/driveplacement/layout.json";

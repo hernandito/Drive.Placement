@@ -46,6 +46,9 @@
              + '<div class="dp-pop-serial">' + esc(d.last4 || '') + '</div>'
              + (fmt ? '<div class="dp-pop-sub"><span>' + fmt + '</span></div>' : '')
              + usageHtml
+             + (d.alerts && d.alerts.length
+                 ? '<div class="dp-pop-alert' + (d.health === 'issue' ? '' : ' warn') + '">'
+                   + d.alerts.map(function (a) { return '<div>' + esc(a) + '</div>'; }).join('') + '</div>' : '')
              + '<div class="dp-pop-cat">' + esc(d.catLabel || '') + '</div>';
     }
 

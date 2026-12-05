@@ -61,7 +61,7 @@ function dp_contrastFg($hex) {
 
 // Resolve one drive into the chip + pop-over detail bundle.
 $dpDetail = [];           // id => detail object for the JS pop-over
-$nActive = 0; $nSleep = 0; $nIssue = 0; $hottest = null;
+$nActive = 0; $nSleep = 0; $nIssue = 0; $nWarn = 0; $hottest = null;
 function dp_resolve($d, $metadata, $categoryColors, $catDefaults, $arrayBase) {
     $id   = $d['id'];
     $meta = isset($metadata[$id]) && is_array($metadata[$id]) ? $metadata[$id] : [];
@@ -89,6 +89,7 @@ function dp_resolve($d, $metadata, $categoryColors, $catDefaults, $arrayBase) {
         'temp'      => $d['temp'],
         'spundown'  => !empty($d['spundown']),
         'health'    => $d['health'] ?? 'ok',
+        'alerts'    => array_values((array)($d['alerts'] ?? [])),
         'usedPct'   => $d['usedPct'],
         'freeLabel' => $d['freeLabel'],
         'mounted'   => ($d['mounted'] ?? true),
@@ -111,11 +112,12 @@ foreach ($columns as $col) {
 
         // summary tally
         if ($r['health'] === 'issue') $nIssue++;
+        elseif ($r['health'] === 'warning') $nWarn++;
         if ($r['spundown']) $nSleep++;
         elseif ($r['temp'] !== null) { $nActive++; if ($hottest === null || $r['temp'] > $hottest) $hottest = $r['temp']; }
 
         $tempTxt = $r['spundown'] ? 'Zzz' : ($r['temp'] !== null ? $r['temp'] . '&deg;' : '');
-        $issue   = $r['health'] === 'issue' ? ' dp-issue' : '';
+        $issue   = $r['health'] === 'issue' ? ' dp-issue' : ($r['health'] === 'warning' ? ' dp-warn' : '');
         $style   = ' style="--chip-bg:' . htmlspecialchars($r['color'], ENT_QUOTES) . ';--chip-fg:' . htmlspecialchars($r['fg'], ENT_QUOTES) . '"';
         $chips  .= '<div class="dp-dchip' . $issue . '" data-id="' . htmlspecialchars($r['id'], ENT_QUOTES) . '" tabindex="0"' . $style . '>'
                  .   '<span class="dp-dc-serial">' . htmlspecialchars($r['last4']) . '</span>'
@@ -136,6 +138,7 @@ $total = count($dpDetail);
 $summary = '<span class="dp-ds-item dp-ds-active">' . $nActive . ' active</span>'
          . '<span class="dp-ds-item dp-ds-sleep">' . $nSleep . ' asleep</span>'
          . ($nIssue > 0 ? '<span class="dp-ds-item dp-ds-issue">&#9650; ' . $nIssue . ' issue</span>' : '')
+         . ($nWarn > 0 ? '<span class="dp-ds-item dp-ds-warn">&#9650; ' . $nWarn . ' cable warning' . ($nWarn > 1 ? 's' : '') . '</span>' : '')
          . ($hottest !== null ? '<span class="dp-ds-item dp-ds-hot">hottest ' . $hottest . '&deg;</span>' : '');
 
 $dpBase = "/usr/local/emhttp/plugins/driveplacement";

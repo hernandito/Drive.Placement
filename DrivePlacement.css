@@ -805,6 +805,25 @@
     border-left-color: rgb(191, 0, 0);
 }
 
+/* Cable / connection warning (CRC errors or timeouts going up): the same rules as the issue
+   card above, amber instead of red - so the card's shape never changes, only its colour. */
+.dp-card.dp-warn {
+  background: #fff1d6;
+  border-left: 5px solid #c2690a !important;
+  border: solid 1px #c2690a;
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: rgb(194, 105, 10);
+}
+
+/* The alert box at the top of the Edit panel (reasons + "Accept current counts"). */
+.dp-edit-alert { margin: 0 0 8px; padding: 8px 10px; border-radius: 6px; font-size: 1.15rem; line-height: 1.4; }
+.dp-edit-alert.fail { background: #ffe7e7; border: 1px solid #bf0000; color: #7a0000; }
+.dp-edit-alert.warn { background: #fff1d6; border: 1px solid #c2690a; color: #6b3a05; }
+.dp-edit-alert b { display: block; margin-bottom: 3px; }
+.dp-edit-alert div + div { margin-top: 3px; }
+.dp-edit-alert .dp-accept-smart { margin-top: 6px; padding: 4px 10px; font-size: 1.05rem; }
+
 /* Spun-down: dim the media icon */
 .dp-spundown .dp-drive-size img { opacity: 0.3; filter: grayscale(1); }
 

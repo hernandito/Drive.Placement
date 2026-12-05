@@ -351,6 +351,11 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             card.classList.toggle('dp-issue', drive.health === 'issue');
+            card.classList.toggle('dp-warn', drive.health === 'warning');   // amber: likely a cable / connection problem
+            // Why the card is red or amber: hover text only (details and "Accept" are in the Edit panel).
+            const alerts = Array.isArray(drive.alerts) ? drive.alerts : [];
+            if (alerts.length) card.title = (drive.health === 'issue' ? 'Drive problem:\n' : 'Possible cable / connection problem:\n') + alerts.join('\n') + '\n\nOpen Edit (pencil) for details.';
+            else card.removeAttribute('title');
             card.classList.toggle('dp-spundown', !!drive.spundown);
             card.classList.toggle('has-notes', !!notesText);
             card.classList.toggle('has-parts', partitions.length > 1);
@@ -405,8 +410,18 @@ document.addEventListener("DOMContentLoaded", () => {
             const editCol = card.closest('.dp-column');
             if (editCol) editCol.draggable = false;
 
+            // Health alert (red / amber card): the reasons, and "Accept current counts" when the alert is
+            // about counts going up. Accept stores the current counts as the new starting point.
+            const alerts = Array.isArray(drive.alerts) ? drive.alerts : [];
+            const alertHtml = alerts.length ? `
+                    <div class="dp-edit-alert ${drive.health === 'issue' ? 'fail' : 'warn'}">
+                        <b>${drive.health === 'issue' ? 'Drive problem' : 'Possible cable / connection problem'}</b>
+                        ${alerts.map(a => `<div>${esc(a)}</div>`).join('')}
+                        ${drive.canAccept ? '<button type="button" class="dp-btn dp-btn-secondary dp-accept-smart">Accept current counts</button>' : ''}
+                    </div>` : '';
+
             card.innerHTML = `
-                <div class="dp-edit-form">
+                <div class="dp-edit-form">${alertHtml}
                     <label style="font-size:1.2rem; font-weight:bold;">Custom Name:</label>
                     <input type="text" class="dp-edit-name" value="${esc(currentName)}">
 
@@ -438,6 +453,19 @@ document.addEventListener("DOMContentLoaded", () => {
             colorPick.addEventListener('input', () => { colorHex.value = colorPick.value; });
             colorHex.addEventListener('input', () => { const v = normalizeHex(colorHex.value); if (v) colorPick.value = v; });
             card.querySelector('.dp-edit-color-clear').addEventListener('click', () => { colorHex.value = ''; colorPick.value = '#ffffff'; });
+
+            const acceptBtn = card.querySelector('.dp-accept-smart');
+            if (acceptBtn) acceptBtn.addEventListener('click', () => {
+                if (!confirm('Accept the current SMART counts for this drive?\n\nThe alert clears and comes back only if the counts go up again.')) return;
+                acceptBtn.disabled = true;
+                $.post('/plugins/driveplacement/smart-accept.php', {
+                    name: drive.smartName || '', serial: drive.smartKey || '',
+                    csrf_token: (typeof csrf_token !== 'undefined' ? csrf_token : '')
+                }, (r) => {
+                    if (r && r.status === 'success') location.reload();
+                    else { acceptBtn.disabled = false; alert('Could not save: ' + ((r && r.message) || 'unknown error')); }
+                }, 'json').fail(() => { acceptBtn.disabled = false; alert('Could not save: the server did not answer.'); });
+            });
 
             card.querySelector('.dp-save-edit').addEventListener('click', () => {
                 card.dataset.customName = card.querySelector('.dp-edit-name').value;
@@ -609,8 +637,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(s) ? s : '';
         }
         function applyCardColor(card) {
-            // A failed drive always shows the CSS red, overriding any chosen color.
-            if (card.classList.contains('dp-issue')) { card.style.background = ''; return; }
+            // A failed drive always shows the CSS red (a cable warning the CSS amber), overriding any chosen color.
+            if (card.classList.contains('dp-issue') || card.classList.contains('dp-warn')) { card.style.background = ''; return; }
             const custom = card.dataset.color || '';
             const cat = card.dataset.category || 'array';
             const bg = custom || categoryColors[cat] || categoryDefaults[cat] || '';
@@ -744,6 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const CAT_DOT = { array: '#22c55e', parity: '#8b5cf6', pool: '#f59e0b', unassigned: '#9ca3af', flash: '#0ea5e9' };
             const CAT_NAME = { array: 'Data', parity: 'Parity', pool: 'Pool', unassigned: 'UD', flash: 'Flash' };
             const ISSUE = '#dc2626';
+            const WARN = '#c2690a';
 
             const driveMap = {};
             (typeof serverDrives !== 'undefined' && Array.isArray(serverDrives) ? serverDrives : [])
@@ -765,6 +794,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     const rawSerial = card.dataset.rawSerial || d.serial || '';
                     const last4 = rawSerial.length >= 4 ? rawSerial.slice(-4) : rawSerial;
                     const issue = card.classList.contains('dp-issue');
+                    const warn = card.classList.contains('dp-warn');
+                    const alerts = Array.isArray(d.alerts) ? d.alerts : [];
                     const spun = card.classList.contains('dp-spundown');
                     const temp = (d.temp !== null && d.temp !== undefined) ? d.temp + '°' : (spun ? 'asleep' : '');
                     const usedPct = (d.usedPct !== null && d.usedPct !== undefined) ? d.usedPct : null;
@@ -772,14 +803,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (temp) subParts.push(temp);
                     if (usedPct !== null) subParts.push(usedPct + '% used');
                     if (d.freeLabel) subParts.push('Free ' + d.freeLabel);
-                    const dot = issue ? ISSUE : (CAT_DOT[cat] || '#9ca3af');
+                    const dot = issue ? ISSUE : warn ? WARN : (CAT_DOT[cat] || '#9ca3af');
                     totalDrives++;
                     return '<div class="rpt-drive">' +
                         '<span class="dot" style="background:' + dot + '"></span>' +
                         '<div class="mid">' +
                             '<div class="nm">' + esc(name) +
-                                (issue ? '<span class="chip">ISSUE</span>' : '') + '</div>' +
+                                (issue ? '<span class="chip">ISSUE</span>' : warn ? '<span class="chip warn">CABLE</span>' : '') + '</div>' +
                             '<div class="sub">' + esc(subParts.join('  ·  ')) + '</div>' +
+                            alerts.map(a => '<div class="alert' + (issue ? '' : ' warn') + '">' + esc(a) + '</div>').join('') +
                             (d.model ? '<div class="mdl">' + esc(d.model) + '</div>' : '') +
                             (rawSerial ? '<div class="sn">S/N: ' + esc(rawSerial) + '</div>' : '') +
                         '</div>' +
@@ -802,7 +834,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const when = new Date().toLocaleString();
             const legend = Object.keys(CAT_DOT).map(k =>
                 '<span class="lg"><span class="lg-dot" style="background:' + CAT_DOT[k] + '"></span>' + CAT_NAME[k] + '</span>').join('') +
-                '<span class="lg"><span class="lg-dot" style="background:' + ISSUE + '"></span>Issue</span>';
+                '<span class="lg"><span class="lg-dot" style="background:' + ISSUE + '"></span>Issue</span>' +
+                '<span class="lg"><span class="lg-dot" style="background:' + WARN + '"></span>Cable warning</span>';
 
             const css =
                 '@page { size: ' + (prefs.paper === 'a4' ? 'A4' : 'letter') + ' ' + orient + '; margin: ' + MARGIN + 'mm; }' +
@@ -826,6 +859,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 '.rpt-drive .mid { flex:1; min-width:0; }' +
                 '.rpt-drive .nm { font-size:10pt; font-weight:600; color:#111827; }' +
                 '.rpt-drive .nm .chip { font-size:6.5pt; font-weight:700; color:#fff; background:' + ISSUE + '; padding:1px 5px; border-radius:3px; margin-left:6px; letter-spacing:.5px; vertical-align:1px; }' +
+                '.rpt-drive .nm .chip.warn { background:' + WARN + '; }' +
+                '.rpt-drive .alert { font-size:7.5pt; color:' + ISSUE + '; margin-top:1px; }' +
+                '.rpt-drive .alert.warn { color:' + WARN + '; }' +
                 '.rpt-drive .sub { font-size:8pt; color:#6b7280; margin-top:1px; }' +
                 '.rpt-drive .mdl { font-size:7.5pt; color:#9ca3af; margin-top:1px; word-break:break-all; }' +
                 '.rpt-drive .sn { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:9pt; font-weight:700; color:#da0909; margin-top:1px; word-break:break-all; }' +
