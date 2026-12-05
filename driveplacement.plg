@@ -101,6 +101,7 @@
 <FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>f7604031b13c7084d22071d8be70fdf0</MD5></FILE>
 <FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>0e63b09c2d8a0bef9224a4bd4a89e33a</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>50b08459604492e7767875f9f4912da4</MD5></FILE>
+<FILE Name="&cache;/smr-models.json"><URL>&src;/smr-models.json</URL><MD5>00a407340d7d699af9df1ad03e516fe2</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>7353fec7e6020b98320c88e05168cd9f</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>05a8a86a7fd0a76a873544b97d563fa2</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.js"><URL>&src;/DrivePlacementDash.js</URL><MD5>54186d07da7ef5697712cc8335174d87</MD5></FILE>

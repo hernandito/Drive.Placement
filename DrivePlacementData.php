@@ -52,6 +52,35 @@ if (!function_exists('dp_formatSize')) {
         return ['temp' => null, 'spundown' => false];
     }
 
+    // Model Family from smartmontools' own drive database (drivedb.h), looked up by model string with
+    // `smartctl -P showall MODEL`: this reads only the database, never a disk, so a sleeping disk stays asleep.
+    // Cached per model in RAM (/var/local); the cache is dropped when smartctl or its drivedb changes.
+    // A lookup that did not answer (no smartctl, timeout) is not cached.
+    function dp_family($model) {
+        static $cache = null, $dirty = false;
+        $file = '/var/local/driveplacement-family.json';
+        $model = trim((string)$model);
+        if ($model === '' || strlen($model) > 64 || !preg_match('/^[\x20-\x7e]+$/', $model)) return '';
+        if ($cache === null) {
+            $stamp = '';
+            foreach (['/usr/sbin/smartctl', '/usr/share/smartmontools/drivedb.h', '/var/lib/smartmontools/drivedb/drivedb.h'] as $f)
+                $stamp .= is_file($f) ? $f . ':' . filemtime($f) . ';' : '';
+            $c = json_decode((string)@file_get_contents($file), true);
+            $cache = (is_array($c) && ($c['stamp'] ?? '') === $stamp && is_array($c['m'] ?? null)) ? $c : ['stamp' => $stamp, 'm' => []];
+            register_shutdown_function(function () use (&$cache, &$dirty, $file) {
+                $tmp = "$file." . getmypid();
+                if ($dirty && @file_put_contents($tmp, json_encode($cache)) !== false) @rename($tmp, $file);
+            });
+        }
+        if (!array_key_exists($model, $cache['m'])) {
+            $out = (string)shell_exec('timeout 5 smartctl -P showall ' . escapeshellarg($model) . ' 2>&1');
+            if (!preg_match('/smartmontools Database|No presets are defined/', $out)) return '';
+            $cache['m'][$model] = preg_match('/^MODEL FAMILY:\s*(.+)$/m', $out, $m) ? trim($m[1]) : '';
+            $dirty = true;
+        }
+        return $cache['m'][$model];
+    }
+
     // Tidy a raw filesystem type into a short lowercase label. '' = don't show (parity / none).
     function dp_prettyFs($fs) {
         $fs = strtolower(trim((string)$fs));
@@ -81,6 +110,33 @@ if (!function_exists('dp_formatSize')) {
     function dp_categoryLabel($cat) {
         $m = ['array' => 'Data', 'parity' => 'Parity', 'pool' => 'Pool', 'unassigned' => 'UD', 'flash' => 'Flash'];
         return $m[$cat] ?? 'Data';
+    }
+
+    // SMR (drive-managed shingled recording): two signals only, each with its source. 1) the smartmontools drive
+    // database names the model's family "(SMR)" (dp_family); 2) the model number is on smr-models.json, where every
+    // entry names the vendor document or community list it comes from. Never guessed from capacity or price.
+    function dp_smr($model, $family) {
+        static $list = null;
+        if ($list === null) {
+            $list = json_decode((string)@file_get_contents(__DIR__ . '/smr-models.json'), true);
+            if (!is_array($list)) $list = ['models' => [], 'strip_prefixes' => [], 'family_marker' => 'SMR)'];
+        }
+        $info = null;
+        if ($family !== '' && strpos($family, $list['family_marker']) !== false)
+            $info = ['signals' => ['family'], 'family' => $family];
+        $key = strtoupper(trim((string)$model));
+        foreach ($list['strip_prefixes'] as $p) if (strpos($key, $p) === 0) $key = substr($key, strlen($p));
+        foreach ($list['models'] as $e) {
+            $n = strlen($e['model']);
+            if (strncmp($key, $e['model'], $n) !== 0) continue;
+            if (strlen($key) === $n || strpos('-_ ', $key[$n]) !== false) {
+                $info = $info ?? ['signals' => []];
+                $info['signals'][] = 'list';
+                $info += ['model' => $e['model'], 'product' => $e['product'], 'tier' => $e['tier'], 'source' => $e['source'], 'url' => $e['url']];
+                break;
+            }
+        }
+        return $info;
     }
 
     // Build the full $driveData list from disks.ini + lsblk (UD) probing.
@@ -121,6 +177,7 @@ if (!function_exists('dp_formatSize')) {
             $driveData[] = [
                 'id' => $data['id'],
                 'name' => $data['name'],
+                'smr' => dp_smr($cleanModel, dp_family($cleanModel)),
                 'model' => $cleanModel,
                 'serial' => $cleanSerial,
                 'size' => dp_formatSize(($data['size'] ?? 0) * 1024),
@@ -191,6 +248,7 @@ if (!function_exists('dp_formatSize')) {
             $driveData[] = [
                 'id' => "ud_" . md5($stableId),
                 'name' => 'Mount: /dev/' . strtolower($devName),
+                'smr' => dp_smr($row['MODEL'] ?? '', dp_family($row['MODEL'] ?? '')),
                 'model' => !empty($row['MODEL']) ? $row['MODEL'] : 'Unknown',
                 'serial' => $serial,
                 'size' => dp_formatSize((float)($row['SIZE'] ?? 0)),
