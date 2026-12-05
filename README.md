@@ -12,7 +12,11 @@ Create with assistance of Claude AI.
   </a>
 </p>
 
-![Drive Placement - locked view](screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot-dark.png">
+  <img src="screenshot.png" alt="Drive Placement - locked view">
+</picture>
+
 **Standard View**
 
 ## Features
@@ -23,7 +27,11 @@ Create with assistance of Claude AI.
 * **Locked / Unlocked modes** - lock the dashboard to prevent accidental changes. Empty slots stay visible when locked, so the air-gaps in your case are represented accurately.
 * **Compact mode** - a slim single-line card view for dense layouts.
 
-![Drive Placement - unlocked editing mode](screenshot-unlocked.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot-unlocked-dark.png">
+  <img src="screenshot-unlocked.png" alt="Drive Placement - unlocked editing mode">
+</picture>
+
 **Unlocked Mode**
 
 ### Drive cards
@@ -38,10 +46,18 @@ Create with assistance of Claude AI.
 
 > **Why only the last 4 of the serial?** The large red characters on each card are the **last four of the drive's serial number** - the same short tag you can physically write on the drive, so what you see on the dashboard matches the label on the drive in the bay. When a drive fails, you match those four characters and you know exactly which one to pull. Need the full brand, model, and complete serial? Turn **off Compact mode** and they're shown on every card.
 
-![Drive Placement - compact mode](screenshot-compact.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot-compact-dark.png">
+  <img src="screenshot-compact.png" alt="Drive Placement - compact mode">
+</picture>
+
 **Compact View**
 
-![Drive Placement - ultra-compact view](screenshot-ultra.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot-ultra-dark.png">
+  <img src="screenshot-ultra.png" alt="Drive Placement - ultra-compact view">
+</picture>
+
 **Ultra-Compact View**
 
 ### Appearance
@@ -49,7 +65,11 @@ Create with assistance of Claude AI.
 * **Per-card color override** - give any individual drive its own background color from the edit panel.
 * **Dark-skin aware** - the dashboard automatically matches unRAID's black/gray themes, with a tuned dark palette for cards, columns, and the color modal.
 
-![Drive Placement - drive edit form](screenshot-editable.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot-editable-dark.png">
+  <img src="screenshot-editable.png" alt="Drive Placement - drive edit form">
+</picture>
+
 **Edit Drive**
 
 ### Other
