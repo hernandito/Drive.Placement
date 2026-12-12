@@ -191,11 +191,18 @@ if (!function_exists('dp_formatSize')) {
         $disks = parse_ini_file("/var/local/emhttp/disks.ini", true);
         $driveData = [];
         $assignedDevices = [];
+        $cardById = [];   // disk id => index in $driveData: one card per physical drive
         if (!is_array($disks)) $disks = [];
 
         foreach ($disks as $diskName => $data) {
             if (empty($data['id']) || ($data['status'] ?? '') === 'DISK_NP') continue;
             if (!empty($data['device'])) $assignedDevices[] = $data['device'];
+
+            // Internal boot (Unraid 7.3+) with a data partition lists the same drive twice in disks.ini:
+            // once as the boot pool ("flash", type Boot) and once as the pool on the rest of the drive
+            // ("fast", type Cache), with the same id. Show the drive once, as the pool that holds the data.
+            $seen = $cardById[$data['id']] ?? null;
+            if ($seen !== null && !(($driveData[$seen]['type'] ?? '') === 'Boot' && ($data['type'] ?? '') !== 'Boot')) continue;
 
             // USB devices carry a "-0:0" (host:LUN) suffix after the serial; it isn't part of it.
             $idParts = explode('_', preg_replace('/-\d+:\d+$/', '', $data['id']));
@@ -231,7 +238,7 @@ if (!function_exists('dp_formatSize')) {
             $usedPct   = $fsSize > 0 ? (int)round($fsUsed / $fsSize * 100) : null;
             $freeLabel = $fsSize > 0 ? dp_formatSizePrecise(((float)($data['fsFree'] ?? 0)) * 1024) : null;
 
-            $driveData[] = [
+            $card = [
                 'id' => $data['id'],
                 'name' => $data['name'],
                 'model' => $cleanModel,
@@ -252,6 +259,9 @@ if (!function_exists('dp_formatSize')) {
                 'mounted' => true,
                 'partitions' => []
             ];
+            if ($seen !== null) { $driveData[$seen] = $card; continue; }
+            $cardById[$data['id']] = count($driveData);
+            $driveData[] = $card;
         }
 
         $lsblk_output = shell_exec('lsblk -n -P -b -o NAME,PKNAME,TYPE,MODEL,SERIAL,WWN,SIZE,ROTA,FSTYPE,LABEL,MOUNTPOINT,FSSIZE,FSUSED,FSAVAIL 2>/dev/null');
