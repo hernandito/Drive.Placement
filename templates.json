@@ -1,0 +1,450 @@
+{
+ "about": "Drive Placement case templates. front = the bays as seen from the front, top row first, left to right; each entry is the label printed on the case. A template becomes one Drive Placement column per front column, one slot per row (top first). trays = horizontal or vertical (only changes the picker drawing). source = where the layout comes from; a new case is one more entry with its source.",
+ "templates": [
+  {
+   "id": "synology-ds2415p",
+   "vendor": "Synology",
+   "name": "Synology DS2415+",
+   "bays": 12,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6"
+    ],
+    [
+     "7",
+     "8"
+    ],
+    [
+     "9",
+     "10"
+    ],
+    [
+     "11",
+     "12"
+    ]
+   ],
+   "source": "Synology DS2415+ Quick Installation Guide p.8, step 8: \"Drives are numbered as shown below.\" (figure: 1 2 / 3 4 / ... / 11 12), https://global.download.synology.com/download/Document/Hardware/HIG/DiskStation/15-year/DS2415+/enu/Syno_QIG_DS2415_Plus_enu.pdf"
+  },
+  {
+   "id": "synology-dx1215",
+   "vendor": "Synology",
+   "name": "Synology DX1215",
+   "bays": 12,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6"
+    ],
+    [
+     "7",
+     "8"
+    ],
+    [
+     "9",
+     "10"
+    ],
+    [
+     "11",
+     "12"
+    ]
+   ],
+   "source": "Synology DX1215 User's Guide p.14, step 8: \"Drives are numbered as shown below.\" (same figure as the DS2415+), https://global.download.synology.com/download/Document/Hardware/UserGuide/ExpansionUnit/15-year/DX1215/enu/Syno_UsersGuide_DX1215_enu.pdf"
+  },
+  {
+   "id": "synology-ds1821p",
+   "vendor": "Synology",
+   "name": "Synology DS1821+",
+   "bays": 8,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   ],
+   "source": "Synology DS1821+ Hardware Installation Guide p.13, step 8: \"Drives are numbered as shown below.\" (figure: 1-8 left to right), https://global.download.synology.com/download/Document/Hardware/HIG/DiskStation/21-year/DS1821%2B/enu/Syno_HIG_DS1821%2B_enu.pdf"
+  },
+  {
+   "id": "synology-ds1819p",
+   "vendor": "Synology",
+   "name": "Synology DS1819+",
+   "bays": 8,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   ],
+   "source": "Synology DS1819+ Hardware Installation Guide p.8, step 8: \"Drives are numbered as shown below.\" (figure: 1-8 left to right), https://global.download.synology.com/download/Document/Hardware/HIG/DiskStation/19-year/DS1819+/enu/Syno_HIG_DS1819_Plus_enu.pdf"
+  },
+  {
+   "id": "synology-dx513",
+   "vendor": "Synology",
+   "name": "Synology DX513",
+   "bays": 5,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   ],
+   "source": "Synology DX513 User's Guide p.13, step 8: \"Drives are numbered as shown below.\" (figure: 1-5 left to right), https://global.download.synology.com/download/Document/Hardware/UserGuide/ExpansionUnit/13-year/DX513/enu/Syno_UsersGuide_DX513_enu.pdf"
+  },
+  {
+   "id": "synology-dx517",
+   "vendor": "Synology",
+   "name": "Synology DX517",
+   "bays": 5,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   ],
+   "source": "Synology DX517 Hardware Installation Guide p.8, step 8: \"Drives are numbered as shown below.\" (figure: 1-5 left to right), https://global.download.synology.com/download/Document/Hardware/HIG/ExpansionUnit/17-year/DX517/enu/Syno_HIG_DX517_enu.pdf"
+  },
+  {
+   "id": "qnap-tl-d1600s",
+   "vendor": "QNAP",
+   "name": "QNAP TL-D1600S",
+   "bays": 16,
+   "trays": "upright",
+   "front": [
+    [
+     "HDD9",
+     "HDD10",
+     "HDD11",
+     "HDD12",
+     "SSD1",
+     "SSD2",
+     "SSD3",
+     "SSD4"
+    ],
+    [
+     "HDD1",
+     "HDD2",
+     "HDD3",
+     "HDD4",
+     "HDD5",
+     "HDD6",
+     "HDD7",
+     "HDD8"
+    ]
+   ],
+   "source": "QNAP TL-D400S/D800S/D1600S user guide (tl-dx00s-ug-04-en.pdf) drive numbering: bottom row HDD1-HDD8, top row HDD9-HDD12 then SSD1-SSD4, https://download.qnap.com/TechnicalDocument/Storage/Expansion%20Unit/TL%20Series/tl-dx00s-ug-04-en.pdf"
+  },
+  {
+   "id": "qnap-tl-d800s",
+   "vendor": "QNAP",
+   "name": "QNAP TL-D800S",
+   "bays": 8,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   ],
+   "source": "QNAP JBOD Enclosure User Guide (tl-dx00s-ug-04-en.pdf) p.10 \"Drive Numbering\", figure TL-D800S: 1-8 left to right, https://download.qnap.com/TechnicalDocument/Storage/Expansion%20Unit/TL%20Series/tl-dx00s-ug-04-en.pdf"
+  },
+  {
+   "id": "qnap-tl-d400s",
+   "vendor": "QNAP",
+   "name": "QNAP TL-D400S",
+   "bays": 4,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   ],
+   "source": "QNAP JBOD Enclosure User Guide (tl-dx00s-ug-04-en.pdf) p.10 \"Drive Numbering\", figure TL-D400S: 1-4 left to right, https://download.qnap.com/TechnicalDocument/Storage/Expansion%20Unit/TL%20Series/tl-dx00s-ug-04-en.pdf"
+  },
+  {
+   "id": "qnap-tl-d800c",
+   "vendor": "QNAP",
+   "name": "QNAP TL-D800C",
+   "bays": 8,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   ],
+   "source": "QNAP TL-D800C User Guide p.6 \"Drive Numbering\": 1-8 left to right, https://eu1.qnap.com/TechnicalDocument/Storage/Expansion%20Unit/TL%20Series/tl-d800c-ug-04-en-us.pdf"
+  },
+  {
+   "id": "qnap-tr-004",
+   "vendor": "QNAP",
+   "name": "QNAP TR-004",
+   "bays": 4,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   ],
+   "source": "QNAP External RAID Enclosure User Guide (TR-002/TR-004) p.9 \"Drive Numbering\", figure TR-004: 1-4 left to right, https://download.qnap.com/TechnicalDocument/Storage/Expansion%20Unit/TR%20Series/tr-00x-ug-en-us.pdf"
+  },
+  {
+   "id": "asustor-as6706t",
+   "vendor": "Asustor",
+   "name": "Asustor AS6706T",
+   "bays": 6,
+   "trays": "upright",
+   "front": [
+    [
+     "Bay 1",
+     "Bay 2",
+     "Bay 3",
+     "Bay 4",
+     "Bay 5",
+     "Bay 6"
+    ]
+   ],
+   "note": "Asustor's guide prints no bay numbers; the slots are named Bay 1-6, left to right.",
+   "source": "Asustor AS67XXT Quick Installation Guide (v4.0.0108, 2022-01-08) p.5 photo: six upright trays side by side, no numbers printed, https://downloadgb.asustor.com/download/docs/QIG/AS67XXT/V3/ASUSTOR_AS67XXT_QIG_ENU_20220108_V3.pdf; the case prints no bay numbers, so the slots are named Bay 1-6, left to right"
+  },
+  {
+   "id": "generic-desktop-4",
+   "vendor": "Generic",
+   "name": "Generic desktop, 4 bays side by side",
+   "bays": 4,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  },
+  {
+   "id": "generic-tower-4",
+   "vendor": "Generic",
+   "name": "Generic tower cage, 4 bays stacked",
+   "bays": 4,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "3"
+    ],
+    [
+     "4"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  },
+  {
+   "id": "generic-tower-8",
+   "vendor": "Generic",
+   "name": "Generic tower cage, 8 bays stacked",
+   "bays": 8,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "3"
+    ],
+    [
+     "4"
+    ],
+    [
+     "5"
+    ],
+    [
+     "6"
+    ],
+    [
+     "7"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  },
+  {
+   "id": "generic-rack-12",
+   "vendor": "Generic",
+   "name": "Generic 2U rack, 12 bays (3 rows x 4)",
+   "bays": 12,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "9",
+     "10",
+     "11",
+     "12"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  },
+  {
+   "id": "generic-rack-24",
+   "vendor": "Generic",
+   "name": "Generic 4U rack, 24 bays (6 rows x 4)",
+   "bays": 24,
+   "trays": "horizontal",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    [
+     "13",
+     "14",
+     "15",
+     "16"
+    ],
+    [
+     "17",
+     "18",
+     "19",
+     "20"
+    ],
+    [
+     "21",
+     "22",
+     "23",
+     "24"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  },
+  {
+   "id": "generic-rack-24s",
+   "vendor": "Generic",
+   "name": "Generic 2U rack, 24 x 2.5in bays side by side",
+   "bays": 24,
+   "trays": "upright",
+   "front": [
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24"
+    ]
+   ],
+   "source": "Generic shape, not a vendor layout: bays numbered left to right, top to bottom. Rename or reorder the columns if your case numbers them differently."
+  }
+ ]
+}

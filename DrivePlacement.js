@@ -101,11 +101,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 const titleInput = col.querySelector('.dp-column-title');
                 const title = titleInput ? titleInput.value : "Column";
                 const slots = [];
+                const labels = [];
                 col.querySelectorAll('.dp-slot').forEach(slot => {
                     const card = slot.querySelector('.dp-card');
                     slots.push(card ? card.dataset.id : null);
+                    labels.push(slot.dataset.bay || '');
                 });
-                layout.columns.push({ title, slots });
+                const entry = { title, slots };
+                // Optional, from a case template: the bay label of each slot.
+                if (labels.some(Boolean)) entry.labels = labels;
+                layout.columns.push(entry);
             });
             document.querySelectorAll('.dp-card').forEach(card => {
                 layout.metadata[card.dataset.id] = {
@@ -284,6 +289,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 partsHtml = `<div class="dp-parts">${rows}</div>`;
             }
 
+            // --- SMR badge: only from the drive database family or the sourced model list (server side, dp_smr) ---
+            const smrHtml = drive.smr ? smrBadgeHtml(drive.smr) : "";
+
             const notesText = card.dataset.notes || "";
             
             // Constructs the tooltip icon (used in compact mode)
@@ -309,12 +317,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="dp-ultra-name">${esc(displayName)}</span>
                     <span class="dp-ultra-sep">-</span>
                     <span class="dp-ultra-size">${esc(drive.size || "")}</span>
+                    ${smrHtml}
                     <span class="dp-ultra-serial" title="${esc(serialTitle)}">${esc(last4.toUpperCase())}</span>
                     <div class="dp-badge ${badgeClass}" title="${badgeTitle}">${esc(typeLabel)}</div>
                 </div>
                 <div class="dp-head-row">
                     <span class="dp-drive-name">${esc(displayName)}</span>
                     ${tempHtml}
+                    ${smrHtml}
                     <div class="dp-badge-container">
                         ${notesIconHtml}
                         <div class="dp-badge ${badgeClass}" title="${badgeTitle}">${esc(typeLabel)}</div>
@@ -396,6 +406,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                 });
             }
+        }
+
+        function smrBadgeHtml(smr) {
+            const how = [];
+            if ((smr.signals || []).includes('family')) how.push(`the smartmontools drive database names its family "${smr.family}"`);
+            if ((smr.signals || []).includes('list')) how.push(`model ${smr.model} (${smr.product}) is on the list from ${smr.source}` + (smr.tier === 'B' ? ' (community list, not a vendor statement)' : ''));
+            const tip = 'SMR (shingled magnetic recording): the drive rewrites overlapping tracks in the background. '
+                      + 'Long sustained writes, such as a parity build, a rebuild or a ZFS resilver, can slow down a lot once its cache is full.\n'
+                      + 'Why this drive: ' + how.join('; ') + '.' + (smr.url ? '\nSource: ' + smr.url : '');
+            const link = smr.url ? ` href="${esc(smr.url)}" target="_blank" rel="noopener noreferrer"` : ' tabindex="0"';
+            return `<a class="dp-smr"${link} title="${esc(tip)}" aria-label="${esc('SMR drive. ' + tip)}">SMR</a>`;
         }
 
         function showEditForm(card, drive) {
@@ -551,8 +572,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (savedLayout && savedLayout.columns && savedLayout.columns.length > 0) {
             savedLayout.columns.forEach(colData => {
                 const col = createColumnDOM(colData.title);
-                colData.slots.forEach(driveId => {
+                colData.slots.forEach((driveId, i) => {
                     const slot = createEmptySlot();
+                    if (Array.isArray(colData.labels) && colData.labels[i]) slot.dataset.bay = String(colData.labels[i]);
                     if (driveId) {
                         const driveIndex = unplacedDrives.findIndex(d => d.id === driveId);
                         if (driveIndex > -1) {
@@ -625,6 +647,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
         window.dpSizeColumns = sizeColumns;
+        // Small API for DrivePlacementTemplates.js (case templates).
+        window.dpApi = { createColumnDOM, createEmptySlot, checkUnplacedPool, sizeColumns, layoutGrid, unplacedPool,
+                         isLocked: () => isLocked, controlsDiv, toggleBtn };
         requestAnimationFrame(sizeColumns);
         window.addEventListener('load', sizeColumns);
         setTimeout(sizeColumns, 400); // re-run once drive icons have loaded

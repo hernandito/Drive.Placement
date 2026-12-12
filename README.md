@@ -34,6 +34,9 @@ Create with assistance of Claude AI.
 
 **Unlocked Mode**
 
+### Case templates
+* **Case template** - in unlocked mode, **Case template** prefills columns and empty slots to match the front of your case, each slot named as printed on the case (Bay 3, HDD9 ...). The picker shows the front and the manual page each layout comes from. Included: Synology DS2415+, DX1215, DS1821+, DS1819+, DX513, DX517; QNAP TL-D1600S, TL-D800S, TL-D400S, TL-D800C, TR-004; Asustor AS6706T; generic 4/8/12/24-bay shapes. Your drives are not moved: drag them into their bays, then **Save Layout**. Templates live in `templates.json`; a new case is one entry with its source.
+
 ### Drive cards
 * **At-a-glance status** - each card shows the drive's temperature (color-coded pill), usage bar, free space, size, filesystem format, media type, and the last four of the serial number.
 * **Filesystem format** - a small label under the size shows the filesystem (xfs, btrfs, zfs, ntfs, fat, exfat ...).
@@ -45,6 +48,7 @@ Create with assistance of Claude AI.
 * **No false alarms from old counts** - counts a drive already had when Drive Placement first saw it are remembered and never alert; only new growth does. Hover a red or amber card for the reason; its Edit panel explains it and offers "Accept current counts". SMART data comes from unRAID's own reports, so no drive is ever woken up to check, and Unassigned Devices are covered too.
 * **Spun-down indicator** - drives that are asleep show a "Zzz" marker and a dimmed icon.
 * **Categories** - Array (Data), Parity, Pool (cache), Unassigned (UD), and Flash each get their own badge.
+* **SMR badge** - drive-managed SMR (shingled) drives get a small **SMR** badge. SMR drives can slow down a lot during long writes such as a parity build or a rebuild. Only two sources count, and the tooltip names the one that fired: the [smartmontools drive database](https://github.com/smartmontools/smartmontools/blob/main/src/drivedb.h) gives the model an "(SMR)" family (looked up by model name with `smartctl -P showall`, which reads only the database, never the disk), or the model is on a list where every entry cites a vendor statement or the smartmontools/TrueNAS community lists (`smr-models.json`). No guessing from size; a spun-down disk is never woken for it.
 
 > **Why only the last 4 of the serial?** The large red characters on each card are the **last four of the drive's serial number** - the same short tag you can physically write on the drive, so what you see on the dashboard matches the label on the drive in the bay. When a drive fails, you match those four characters and you know exactly which one to pull. Need the full brand, model, and complete serial? Turn **off Compact mode** and they're shown on every card.
 
