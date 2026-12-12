@@ -113,10 +113,10 @@
   The files are then copied into the RAM plugin folder by the script further down.
 -->
 <FILE Name="&cache;/DrivePlacement.page"><URL>&src;/DrivePlacement.page</URL><MD5>2de530a99ad249de2f08cbfaf7271c0e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46775b62e43f6195654204c55cee8c1e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>6a28b764657e3eb04f109ac77bb1bca2</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>b073086dd4542e794fccf95482240c9f</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>85f1c0432e56e4af80944deac7722dcc</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46672d3a8f9e6ed76536de03acacd2ef</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>e054e363c2a86b9e9337bbac6d1c2a68</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>11e5f8b9564ab3f66065b68aa5c8947e</MD5></FILE>
+<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>75350e3269e2425d73fd42b4809d5b0c</MD5></FILE>
 <FILE Name="&cache;/smr-models.json"><URL>&src;/smr-models.json</URL><MD5>00a407340d7d699af9df1ad03e516fe2</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>c07b6b4f12fcf85aa72b3dcd08f1224a</MD5></FILE>
 <FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>b7fd6a957e0304de5d78c75719267c98</MD5></FILE>
