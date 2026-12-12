@@ -112,27 +112,27 @@
   internet. A new version uses a new folder, so updates always get fresh files.
   The files are then copied into the RAM plugin folder by the script further down.
 -->
-<FILE Name="&cache;/DrivePlacement.page"><URL>&src;/DrivePlacement.page</URL><MD5>2de530a99ad249de2f08cbfaf7271c0e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46672d3a8f9e6ed76536de03acacd2ef</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>e054e363c2a86b9e9337bbac6d1c2a68</MD5></FILE>
-<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>11e5f8b9564ab3f66065b68aa5c8947e</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>75350e3269e2425d73fd42b4809d5b0c</MD5></FILE>
-<FILE Name="&cache;/smr-models.json"><URL>&src;/smr-models.json</URL><MD5>00a407340d7d699af9df1ad03e516fe2</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>c07b6b4f12fcf85aa72b3dcd08f1224a</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>b7fd6a957e0304de5d78c75719267c98</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementDash.js"><URL>&src;/DrivePlacementDash.js</URL><MD5>db6d639322b379ad400e099033cfb4bb</MD5></FILE>
-<FILE Name="&cache;/set-dash.php"><URL>&src;/set-dash.php</URL><MD5>3cb6953b32eb75a2cfdcd24d45b93856</MD5></FILE>
-<FILE Name="&cache;/save.php"><URL>&src;/save.php</URL><MD5>540fd64556c146176abdbba9170a6811</MD5></FILE>
-<FILE Name="&cache;/identify.php"><URL>&src;/identify.php</URL><MD5>e54a34f1ae0212c4484a14759fbbb8d5</MD5></FILE>
-<FILE Name="&cache;/smart-accept.php"><URL>&src;/smart-accept.php</URL><MD5>174b1e79e400149c6864324f22012236</MD5></FILE>
-<FILE Name="&cache;/DrivePlacementTemplates.js"><URL>&src;/DrivePlacementTemplates.js</URL><MD5>b161c82d4b11a4b0d38a49cd1149d39b</MD5></FILE>
-<FILE Name="&cache;/templates.json"><URL>&src;/templates.json</URL><MD5>66d279202dc8d4c5b8804206a60c9333</MD5></FILE>
-<FILE Name="&cache;/icons/hdd.png"><URL>&src;/icons/hdd.png</URL><MD5>e2b3693ba5490ebd61266ad4e9dadf93</MD5></FILE>
-<FILE Name="&cache;/icons/ssd.png"><URL>&src;/icons/ssd.png</URL><MD5>0cc29b68945714dabcdbc67d8613a727</MD5></FILE>
-<FILE Name="&cache;/icons/nvme.png"><URL>&src;/icons/nvme.png</URL><MD5>ea2e05a4f10629e7e21eade84c4e663d</MD5></FILE>
-<FILE Name="&cache;/icons/usb.png"><URL>&src;/icons/usb.png</URL><MD5>f0994ba63204e8608338a80ce0cdfe2f</MD5></FILE>
-<FILE Name="&cache;/README.md"><URL>&src;/description.txt</URL><MD5>9d3f6571f3b3c876f467163d97115526</MD5></FILE>
-<FILE Name="&cache;/&name;.png"><URL>&src;/icon.png</URL><MD5>b2dc5e9ec88bf634fd4682efa5c6f221</MD5></FILE>
+<FILE Name="&cache;/DrivePlacement.page"><URL>&src;/DrivePlacement.page</URL><MD5>2de530a99ad249de2f08cbfaf7271c0e</MD5><SHA256>81f2b14324ab9466b5a445858d389c21852fd02bdd5435c001e922ee8147ac4c</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacement.php"><URL>&src;/DrivePlacement.php</URL><MD5>46672d3a8f9e6ed76536de03acacd2ef</MD5><SHA256>2167d70722bbc2f57b80251bd83050175015a3ec2d84092294161d27b6e0c2b3</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacement.css"><URL>&src;/DrivePlacement.css</URL><MD5>e054e363c2a86b9e9337bbac6d1c2a68</MD5><SHA256>071e23f0ebc98c9cd83abe509c076b8ac7612a709bbece0ad4f136a253516832</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacement.js"><URL>&src;/DrivePlacement.js</URL><MD5>11e5f8b9564ab3f66065b68aa5c8947e</MD5><SHA256>6ddced4f4b567caa59dab02e8110d114f1fe89ca2ed506cd62cfe77612022878</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacementData.php"><URL>&src;/DrivePlacementData.php</URL><MD5>75350e3269e2425d73fd42b4809d5b0c</MD5><SHA256>7895dce5654efaacc4b873d8678ba62077ccb7bcdb4395766491e1c6197e4aa1</SHA256></FILE>
+<FILE Name="&cache;/smr-models.json"><URL>&src;/smr-models.json</URL><MD5>00a407340d7d699af9df1ad03e516fe2</MD5><SHA256>3f6931e0bcbb719ac316eee9f1dac97db0b686014a53cb41471c08392d89cc87</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacementDash.page"><URL>&src;/DrivePlacementDash.page</URL><MD5>c07b6b4f12fcf85aa72b3dcd08f1224a</MD5><SHA256>b85a9fe058f97f2886d21d843756bd8e0e152268e6e3594890d6f0e072ea54a3</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacementDash.css"><URL>&src;/DrivePlacementDash.css</URL><MD5>b7fd6a957e0304de5d78c75719267c98</MD5><SHA256>de6df5f805b64dc8d5dac2f314b5072057173262d190f8c28536a715d644a16d</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacementDash.js"><URL>&src;/DrivePlacementDash.js</URL><MD5>db6d639322b379ad400e099033cfb4bb</MD5><SHA256>376fb96cf7221d4a1573990a2ae456de16daa05d2f7df585d4b1466524257a8d</SHA256></FILE>
+<FILE Name="&cache;/set-dash.php"><URL>&src;/set-dash.php</URL><MD5>3cb6953b32eb75a2cfdcd24d45b93856</MD5><SHA256>5a8e5f43e85f9182281780414b3b829e4afdd035cf3e6c7000a24cb93007f80c</SHA256></FILE>
+<FILE Name="&cache;/save.php"><URL>&src;/save.php</URL><MD5>540fd64556c146176abdbba9170a6811</MD5><SHA256>574082505008ad56b85570b2f08fa2adf88a7427d1cc8080f2d3f97b42384805</SHA256></FILE>
+<FILE Name="&cache;/identify.php"><URL>&src;/identify.php</URL><MD5>e54a34f1ae0212c4484a14759fbbb8d5</MD5><SHA256>3c7f67601df7834d0bfdf19ea7cbc3b387aee8c8c98ee547f9b4249c5cf14098</SHA256></FILE>
+<FILE Name="&cache;/smart-accept.php"><URL>&src;/smart-accept.php</URL><MD5>174b1e79e400149c6864324f22012236</MD5><SHA256>f6b5a86bc183c5d8c317ac6bd2620cb911182557ee9c83abb3494de7f7b3639c</SHA256></FILE>
+<FILE Name="&cache;/DrivePlacementTemplates.js"><URL>&src;/DrivePlacementTemplates.js</URL><MD5>b161c82d4b11a4b0d38a49cd1149d39b</MD5><SHA256>a577f4639acbb269de43c7b92ab8852a534117db9da9b18cb35096e4e4c64104</SHA256></FILE>
+<FILE Name="&cache;/templates.json"><URL>&src;/templates.json</URL><MD5>66d279202dc8d4c5b8804206a60c9333</MD5><SHA256>0e51effc076f3df9202e67b517caa907b19e82d375afedf7e4437f12a7a0ef34</SHA256></FILE>
+<FILE Name="&cache;/icons/hdd.png"><URL>&src;/icons/hdd.png</URL><MD5>e2b3693ba5490ebd61266ad4e9dadf93</MD5><SHA256>ea3108072fe414f3e5406aa3643838c2d9fac42d1acf15f332e1f99dc837ff29</SHA256></FILE>
+<FILE Name="&cache;/icons/ssd.png"><URL>&src;/icons/ssd.png</URL><MD5>0cc29b68945714dabcdbc67d8613a727</MD5><SHA256>7f47e1ba17939fe79a9c88e644217633ebff06c57540931194ecd49667b92bc1</SHA256></FILE>
+<FILE Name="&cache;/icons/nvme.png"><URL>&src;/icons/nvme.png</URL><MD5>ea2e05a4f10629e7e21eade84c4e663d</MD5><SHA256>f476ef151d0f95f29522710b247a6035ea6934a46cdc0b2b040610a9e1a1dd57</SHA256></FILE>
+<FILE Name="&cache;/icons/usb.png"><URL>&src;/icons/usb.png</URL><MD5>f0994ba63204e8608338a80ce0cdfe2f</MD5><SHA256>d513ecea8895a45b4aa6ae7e81a6ea742028825a6c6c549256281e26a4c16061</SHA256></FILE>
+<FILE Name="&cache;/README.md"><URL>&src;/description.txt</URL><MD5>9d3f6571f3b3c876f467163d97115526</MD5><SHA256>5aefe843899954f1440e832d396ab1cc58199f688cd41c7fe08b7c9fd7d8bb42</SHA256></FILE>
+<FILE Name="&cache;/&name;.png"><URL>&src;/icon.png</URL><MD5>b2dc5e9ec88bf634fd4682efa5c6f221</MD5><SHA256>24c3306fb202991ff553ae1e42a07b163a8b85454d6340d3d620328ea3ddba1b</SHA256></FILE>
 
 <FILE Run="/bin/bash">
 <INLINE>
