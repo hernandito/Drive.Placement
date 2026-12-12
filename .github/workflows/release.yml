@@ -5,8 +5,8 @@ name: release
 #
 # What it does (no manual MD5 tool or tag needed):
 #   1. Checks the newest ###<version> entry in <CHANGES> matches the version line (stops if not).
-#   2. Recomputes every <MD5> from the file its <URL>&src;/...</URL> names, exactly as GitHub serves it.
-#   3. Commits the .plg back to main when an MD5 changed ([skip ci], so this doesn't loop).
+#   2. Recomputes every <MD5> and <SHA256> from the file its <URL>&src;/...</URL> names, exactly as GitHub serves it.
+#   3. Commits the .plg back to main when a checksum changed ([skip ci], so this doesn't loop).
 #      -> After a push, pull once in GitHub Desktop before your next push.
 #   4. Creates and pushes the version tag, because the .plg downloads its files from that tag.
 #   5. Creates (or updates) the GitHub Release for that tag: notes = the ###<version> block,
@@ -34,7 +34,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check release notes, refresh MD5s
+      - name: Check release notes, refresh MD5s and SHA256s
         id: plg
         run: |
           set -euo pipefail
@@ -56,24 +56,27 @@ jobs:
           if first.group(1) != version:
               sys.exit(f"::error::the newest release notes are ###{first.group(1)} but the version is {version}: change the version line to {first.group(1)} (or put ###{version} first)")
           changed = 0
+          # MD5 (Community Applications requires it) and SHA256 (stronger; Unraid's plugin manager checks both).
           def fix(mm):
               global changed
               path = mm.group(2)
               if not os.path.isfile(path):
                   sys.exit(f"::error::{plg} downloads {path}, which is not in the repo")
-              md5 = hashlib.md5(open(path, "rb").read()).hexdigest()
-              if md5 != mm.group(3):
+              data = open(path, "rb").read()
+              md5 = hashlib.md5(data).hexdigest()
+              sha256 = hashlib.sha256(data).hexdigest()
+              if md5 != mm.group(3) or sha256 != (mm.group(4) or ""):
                   changed += 1
                   print(f"  {md5}  {path}")
-              return mm.group(1) + md5 + mm.group(4)
-          new = re.sub(r"(<URL>&src;/([^<]+)</URL><MD5>)([0-9a-fA-F]{32})(</MD5>)", fix, text)
+              return f"{mm.group(1)}{md5}</MD5><SHA256>{sha256}</SHA256>"
+          new = re.sub(r"(<URL>&src;/([^<]+)</URL><MD5>)([0-9a-fA-F]{32})</MD5>(?:<SHA256>([0-9a-fA-F]{64})</SHA256>)?", fix, text)
           try:
               xml.dom.minidom.parseString(new.encode("utf-8"))
           except Exception as e:
               sys.exit(f"::error::{plg} is not valid XML: {e}")
           if new != text:
               open(plg, "w", encoding="utf-8", newline="\n").write(new)
-          print(f"{plg} {version}: {changed} MD5(s) updated")
+          print(f"{plg} {version}: {changed} file checksum(s) updated")
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"version={version}\nplg={plg}\n")
           PY
@@ -88,7 +91,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet -- "$PLG"; then
             git add "$PLG"
-            git commit -m "Release $VERSION: MD5s [skip ci]"
+            git commit -m "Release $VERSION: MD5s + SHA256s [skip ci]"
             git push origin HEAD:main
           fi
           git tag -f "$VERSION"
